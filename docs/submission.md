@@ -36,4 +36,3 @@ Tên thư mục theo mẫu `P<ProjectNo>_24110020_24110009`. Điền mã đề t
 - [ ] Khai báo AI, nguồn tham khảo, bảng đóng góp và chữ ký thật (`docs/ai-usage.md`).
 - [ ] Báo cáo chi phí theo dịch vụ/tag, phân tích và bằng chứng cleanup (`cost/`).
 
-Mỗi thành viên cần giải thích được toàn hệ thống. Phần xác minh cá nhân kéo dài khoảng 15–25 phút, giảng viên chọn ngẫu nhiên 5 mục trong bài nộp.
