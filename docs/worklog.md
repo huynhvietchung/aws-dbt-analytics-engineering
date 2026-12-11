@@ -1,19 +1,19 @@
 # Nhật ký thực hành
 
-Ghi từng phiên theo Phụ lục A. Mỗi bạn cần ít nhất 8 giờ/tuần trong 4 tuần. Số giờ tuần 1 chép từ mục 4.1 của [báo cáo](BaoCaoweek1.docx). Báo cáo chưa ghi ngày riêng cho từng phiên. Hai bạn bổ sung ngày, liên kết minh chứng đúng tài khoản và lỗi thực tế trước khi nộp.
+Ghi từng phiên theo Phụ lục A. Mỗi bạn cần ít nhất 8 giờ/tuần trong 4 tuần. Số giờ tuần 1 chép từ mục 4.1 của [báo cáo](BaoCaoweek1.docx). Ngày ghi nhận dưới đây lấy từ ảnh hoặc lịch sử Git (giờ Việt Nam). Đây là ngày có minh chứng cho sản phẩm; ngày thực hành từng phiên chưa được ghi riêng. Ảnh S3, Glue và Athena là minh chứng chung của nhóm.
 
 ## Tuần 1
 
-| Thành viên | Ngày | Công việc | Giờ | Dịch vụ / tài nguyên | Minh chứng liên quan | Vấn đề và cách xử lý |
+| Thành viên | Ngày ghi nhận | Công việc | Giờ | Dịch vụ / tài nguyên | Minh chứng liên quan | Vấn đề và cách xử lý |
 |---|---|---|---:|---|---|---|
-| Huy | — | Phân tích Olist và kiến trúc ba tầng | 2 | dbt, Athena | Báo cáo §2.1 | — |
-| Huy | — | Thiết kế sơ đồ | 2 | draw.io | [Sơ đồ](01_architecture_diagram.png) | — |
-| Huy | — | Triển khai và gắn tag trên lab cá nhân | 3 | S3, Glue, Athena, LabRole | Báo cáo §4.1 | — |
-| Huy | — | Kiểm thử, thu thập bằng chứng và rà soát báo cáo | 1,5 | Athena | Báo cáo §3–4 | — |
-| Chung | — | Nghiên cứu lưu trữ, catalog, truy vấn và quyền | 2 | S3, Glue, Athena, LabRole | Báo cáo §2.1 | — |
-| Chung | — | Phân tích và rà soát kiến trúc | 2 | draw.io | [Sơ đồ](AWS_architecture_diagram.drawio) | — |
-| Chung | — | Triển khai và gắn tag trên lab cá nhân | 3 | S3, Glue, Athena, LabRole | Báo cáo §4.1 | — |
-| Chung | — | Tổng hợp minh chứng, tổ chức repo và hoàn thiện báo cáo | 1,5 | GitHub | [Ảnh tuần 1](../evidence/week1/) | — |
+| Huy | 10/12/2026 (báo cáo) | Phân tích Olist và kiến trúc ba tầng | 2 | dbt, Athena | [Báo cáo §2.1](BaoCaoweek1.docx), [bản ngày 10/12](https://github.com/huynhvietchung/aws-dbt-analytics-engineering/commit/905d29a) | — |
+| Huy | 11/12/2026 (sửa sơ đồ) | Thiết kế sơ đồ | 2 | draw.io | [Sơ đồ](01_architecture_diagram.png), [commit](https://github.com/huynhvietchung/aws-dbt-analytics-engineering/commit/1102eeb) | — |
+| Huy | 10/12/2026 (ảnh S3 của nhóm) | Triển khai và gắn tag trên lab cá nhân | 3 | S3, Glue, Athena, LabRole | [Báo cáo §4.1](BaoCaoweek1.docx), [S3](../evidence/week1/02_s3_buckets.png), [tags](../evidence/week1/03_resource_tags.png), [crawler](../evidence/week1/04_glue_crawler.png) | — |
+| Huy | 11/12/2026 (sửa báo cáo) | Kiểm thử, thu thập bằng chứng và rà soát báo cáo | 1,5 | Athena | [Athena](../evidence/week1/06_athena_orders_10_rows.png), [sửa báo cáo](https://github.com/huynhvietchung/aws-dbt-analytics-engineering/commit/1ce8730) | — |
+| Chung | 10/12/2026 (báo cáo) | Nghiên cứu lưu trữ, catalog, truy vấn và quyền | 2 | S3, Glue, Athena, LabRole | [Báo cáo §2.1](BaoCaoweek1.docx), [bản ngày 10/12](https://github.com/huynhvietchung/aws-dbt-analytics-engineering/commit/905d29a) | — |
+| Chung | 10/12/2026 (báo cáo) | Phân tích và rà soát kiến trúc | 2 | draw.io | [Sơ đồ](AWS_architecture_diagram.drawio) | — |
+| Chung | 10/12/2026 (ảnh S3 của nhóm) | Triển khai và gắn tag trên lab cá nhân | 3 | S3, Glue, Athena, LabRole | [Báo cáo §4.1](BaoCaoweek1.docx), [S3](../evidence/week1/02_s3_buckets.png), [tags](../evidence/week1/03_resource_tags.png), [crawler](../evidence/week1/04_glue_crawler.png) | — |
+| Chung | 10/12/2026 (commit) | Tổng hợp minh chứng, tổ chức repo và hoàn thiện báo cáo | 1,5 | GitHub | [Minh chứng](https://github.com/huynhvietchung/aws-dbt-analytics-engineering/commit/d0b28a8), [báo cáo](https://github.com/huynhvietchung/aws-dbt-analytics-engineering/commit/905d29a) | — |
 
 Tổng theo báo cáo tuần 1: Huy **8,5 giờ**, Chung **8,5 giờ**.
 
