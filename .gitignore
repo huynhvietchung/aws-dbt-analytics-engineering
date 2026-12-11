@@ -1,0 +1,10 @@
+~$*
+~WRL*.tmp
+.aws/
+.env
+*.pem
+*.ppk
+profiles.yml
+target/
+dbt_packages/
+logs/
