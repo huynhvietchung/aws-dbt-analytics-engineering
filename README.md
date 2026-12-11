@@ -1,34 +1,47 @@
 # AWS dbt Analytics Engineering
 
-Đồ án môn **Điện toán đám mây** – Xây dựng Modern Data Warehouse sử dụng **dbt-athena** trên AWS Academy Learner Lab.
+Đồ án Điện toán đám mây – HK1 2026–2027 (Đợt 2). Nhóm dùng Athena để truy vấn dữ liệu thương mại điện tử Olist trên S3 và dự kiến dùng dbt để xây dựng các bảng phân tích đơn hàng.
 
-## Thành viên nhóm
+| Thành viên | Vai trò | Môi trường thực hành |
+|---|---|---|
+| Nguyễn Bảo Huy (24110020) | Trưởng nhóm, thiết kế mô hình và tài liệu | Learner Lab cá nhân |
+| Huỳnh Viết Chung (24110009) | Thành viên, hạ tầng và dữ liệu | Learner Lab cá nhân |
 
-- **Nguyễn Bảo Huy** (`24110020`) – Trưởng nhóm
-- **Huỳnh Viết Chung** (`24110009`) – Thành viên
+Hai bạn đều thực hành trên AWS. Mỗi tài khoản có tài nguyên, minh chứng và ngân sách riêng. Đây là thông tin hiệu chỉnh cho câu mô tả một tài khoản tại mục 2.3 của [báo cáo tuần 1](docs/BaoCaoweek1.docx).
 
-## Cấu trúc thư mục
+## Kiến trúc và tiến độ
 
-- `docs/` – Sơ đồ kiến trúc hệ thống và báo cáo tiến độ hàng tuần.
-- `evidence/week1/` – Lưu trữ hình ảnh minh chứng triển khai AWS trong Tuần 1 (S3, Resource Tags, Glue Crawler, Athena).
+[Sơ đồ kiến trúc v1](docs/01_architecture_diagram.png) · [Bản chỉnh sửa draw.io](docs/AWS_architecture_diagram.drawio)
 
-## Hạ tầng AWS – Tuần 1
+| Thành phần | Vai trò và lý do chọn | Trạng thái theo báo cáo |
+|---|---|---|
+| S3 | Tách CSV nguồn, kết quả truy vấn, bảng Parquet và tài liệu dbt vào bốn bucket để quản lý vòng đời riêng | Đã tạo bốn bucket. Parquet và tài liệu là đầu ra dự kiến |
+| Glue Crawler và Data Catalog | Dùng LabRole đọc cấu trúc CSV và đăng ký bảng để Athena truy vấn | Đã nhận diện customers, order_items, orders, products |
+| Athena | Truy vấn trực tiếp trên S3, phù hợp với các phiên lab ngắn và tập dữ liệu nhỏ | Đã truy vấn orders |
+| EC2, dbt và cron | Dùng LabInstanceProfile chạy staging → intermediate → marts và lập lịch trong lúc máy hoạt động | Kế hoạch tuần 2–3 |
+| CloudWatch | Theo dõi vận hành và phát hiện lần chạy lỗi | Kế hoạch tuần 3 |
 
-- **AWS Region:** `us-east-1` (N. Virginia).
-- **Amazon S3:** Đã khởi tạo 4 buckets (`raw`, `results`, `marts`, `docs`) và gắn đầy đủ Resource Tags (`Project`, `Owner`).
-- **AWS Glue:** Đã tạo Database `raw_ecommerce_db` và cấu hình Crawler `olist-raw-crawler` để quét dữ liệu từ S3 Raw Bucket, nhận diện thành công 4 bảng dữ liệu.
-- **Amazon Athena:** Đã kết nối với Glue Data Catalog và kiểm thử truy vấn SQL thành công trên dữ liệu Olist E-Commerce.
+## Tái lập phần đã triển khai (tuần 1)
 
-## Tiến độ thực hiện
+1. Mở Learner Lab cá nhân tại `us-east-1`. Tạo bốn bucket S3 đa dụng cho `raw`, `results`, `marts`, `docs`. Chọn tên duy nhất cho từng tài khoản. Bật Block Public Access, dùng mã hóa mặc định. Gắn tag `Project=Analytics-Engineering-dbt`, `Owner=24110009-24110020` theo báo cáo.
+2. Trong bucket raw, tạo bốn tiền tố `orders/`, `order_items/`, `customers/`, `products/`. Tải CSV Olist tương ứng vào từng tiền tố. Mỗi tiền tố chỉ chứa dữ liệu cùng schema.
+3. Trong Glue, tạo database `raw_ecommerce_db`. Tạo crawler `olist-raw-crawler` trỏ vào bucket raw, chọn role có sẵn `LabRole`, chọn database vừa tạo rồi chạy theo yêu cầu. Khi crawler hoàn tất, kiểm tra tên, cột và kiểu dữ liệu của cả bốn bảng. Nếu header CSV xuất hiện như một hàng dữ liệu, kiểm tra thuộc tính bỏ qua dòng tiêu đề trước khi tính số liệu.
+4. Trong Athena Query Editor, chọn `AwsDataCatalog` và database trên. Đặt Query result location vào bucket results của chính tài khoản. Chạy truy vấn bên dưới, đối chiếu tên cột, số dòng trả về và lưu Query execution ID.
 
-**Tuần 1 – Hoàn thành:**
-- Nghiên cứu và lựa chọn các dịch vụ AWS phù hợp.
-- Thiết kế sơ đồ kiến trúc hệ thống.
-- Triển khai S3, Glue Data Catalog và kiểm thử Athena.
-- Thiết lập Resource Tags và lưu trữ minh chứng.
+```sql
+SELECT * FROM raw_ecommerce_db.orders LIMIT 10;
+```
 
-**Tuần 2 – Dự kiến:**
-- Khởi tạo Amazon EC2 và cấu hình môi trường.
-- Cài đặt dbt Core (`dbt-athena-community`).
-- Xây dựng các mô hình dữ liệu theo 3 tầng: Staging, Intermediate và Marts.
-- Thực hiện kiểm thử chất lượng dữ liệu.
+Minh chứng hiện có gồm [bốn bucket](evidence/week1/02_s3_buckets.png), [resource tags](evidence/week1/03_resource_tags.png), [crawler](evidence/week1/04_glue_crawler.png), [trạng thái truy vấn](evidence/week1/05_athena_completed.png) và [kết quả 10 dòng](evidence/week1/06_athena_orders_10_rows.png).
+
+## Kết thúc phiên và dọn tài nguyên
+
+- Cuối mỗi phiên, từng bạn lưu bằng chứng, kiểm tra crawler và truy vấn đã kết thúc. Khi có EC2, dừng máy sau khi lưu log. Kiểm tra EBS và các tài nguyên còn tính phí trong tài khoản của mình trước khi End Lab.
+- Khi kết thúc đồ án, sao lưu dữ liệu và tài liệu cần nộp. Tắt lịch chạy, kết thúc EC2 của dự án, kiểm tra volume còn lại, xóa crawler, các bảng và database dành riêng cho đồ án. Xóa đối tượng trong từng bucket của dự án (kể cả phiên bản và delete marker nếu bật versioning), rồi xóa bucket rỗng. Giữ các role có sẵn của Learner Lab.
+- Mỗi bạn lưu ảnh trước/sau dọn dẹp và báo cáo Cost Explorer theo dịch vụ và tag của tài khoản mình. Nếu quyền xem hoặc dữ liệu tag chưa sẵn có, ghi rõ giới hạn và thời điểm kiểm tra.
+
+## Theo dõi và nộp bài
+
+- [Worklog 4 tuần của hai thành viên](docs/worklog.md)
+- [Khai báo sử dụng AI và bảng đóng góp](docs/ai-usage.md)
+- [Checkpoint, tiêu chí chấm và danh sách hồ sơ nộp](docs/submission.md)
