@@ -25,15 +25,15 @@
 
 ## Hồ sơ cuối kỳ
 
-Tên thư mục theo mẫu `P<ProjectNo>_24110020_24110009`. Điền mã đề tài chính thức từ danh sách của giảng viên.
+Tên thư mục theo mẫu `P<ProjectNo>_24110020_24110009`. Điền mã đề tài chính thức từ danh sách `De_tai_thuc_hanh_AWS.xlsx` của giảng viên.
 
-- [ ] Báo cáo PDF/DOCX 15–30 trang: mục tiêu và phạm vi; kiến trúc; triển khai; bảo mật; kiểm thử và giám sát; chi phí; sự cố và bài học; đóng góp và sử dụng AI; tài liệu tham khảo.
-- [ ] Sơ đồ kiến trúc PNG/PDF dùng biểu tượng AWS, khớp phiên bản chạy demo.
-- [ ] Link repo chứa mã nguồn, template/script và README triển khai, dọn dẹp.
-- [ ] Thư mục minh chứng gốc, mỗi thành phần có ảnh hoặc đầu ra CLI.
-- [ ] Video demo trực tiếp trên AWS, tối đa 10 phút.
-- [ ] Worklog đủ bốn tuần của cả hai thành viên.
-- [ ] Khai báo AI, nguồn tham khảo, bảng đóng góp và chữ ký thật.
-- [ ] Báo cáo chi phí theo dịch vụ/tag, phân tích và bằng chứng cleanup.
+- [ ] Báo cáo PDF/DOCX 15–30 trang (`report/`): mục tiêu và phạm vi; kiến trúc; triển khai; bảo mật; kiểm thử và giám sát; chi phí; sự cố và bài học; đóng góp và sử dụng AI; tài liệu tham khảo.
+- [ ] Sơ đồ kiến trúc PNG/PDF (`architecture/`) dùng biểu tượng AWS, khớp phiên bản chạy demo.
+- [ ] Link repo chứa mã nguồn dbt (`dbt/`), template/script IaC (`infra/`) và `README.md` triển khai, dọn dẹp.
+- [ ] Thư mục minh chứng gốc (`evidence/weekN/<MSSV>/`), mỗi thành phần có ảnh hoặc đầu ra CLI rõ Account ID, Region và ngày giờ.
+- [ ] Video demo trực tiếp trên AWS (`demo/`), tối đa 10 phút, cả hai thành viên cùng trình bày.
+- [ ] Worklog đủ bốn tuần của cả hai thành viên (`docs/worklog.md`).
+- [ ] Khai báo AI, nguồn tham khảo, bảng đóng góp và chữ ký thật (`docs/ai-usage.md`).
+- [ ] Báo cáo chi phí theo dịch vụ/tag, phân tích và bằng chứng cleanup (`cost/`).
 
 Mỗi thành viên cần giải thích được toàn hệ thống. Phần xác minh cá nhân kéo dài khoảng 15–25 phút, giảng viên chọn ngẫu nhiên 5 mục trong bài nộp.

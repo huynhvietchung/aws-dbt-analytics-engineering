@@ -7,11 +7,54 @@
 | Nguyễn Bảo Huy (24110020) | Trưởng nhóm, thiết kế mô hình và tài liệu | Learner Lab cá nhân |
 | Huỳnh Viết Chung (24110009) | Thành viên, hạ tầng và dữ liệu | Learner Lab cá nhân |
 
-Hai bạn đều thực hành trên AWS. Mỗi tài khoản có tài nguyên, minh chứng và ngân sách riêng. Đây là thông tin hiệu chỉnh cho câu mô tả một tài khoản tại mục 2.3 của [báo cáo tuần 1](docs/BaoCaoweek1.docx).
+Hai bạn đều thực hành trên AWS. Mỗi tài khoản có tài nguyên, minh chứng và ngân sách riêng. Đây là thông tin hiệu chỉnh cho câu mô tả một tài khoản tại mục 2.3 của [báo cáo tuần 1](report/BaoCaoweek1.docx).
+
+## Cấu trúc thư mục (theo Rubric)
+
+```text
+aws-dbt-analytics-engineering/
+├── .gitignore                        # Chặn tệp tạm Word, credentials (.aws/, .env, *.pem, *.ppk, profiles.yml) và build dbt
+├── README.md                         # Tổng quan đề tài, cấu trúc repo, hướng dẫn triển khai và dọn tài nguyên
+├── architecture/                     # [Rubric #2] Sơ đồ kiến trúc hệ thống (PNG/PDF/Draw.io dùng icon AWS)
+│   ├── 01_architecture_diagram.png
+│   └── AWS_architecture_diagram.drawio
+├── dbt/                              # [Rubric #3] Mã nguồn dbt Core (Tuần 2–3)
+│   ├── README.md
+│   ├── models/
+│   │   ├── staging/                  # Tầng Staging (stg_*)
+│   │   ├── intermediate/             # Tầng Intermediate (int_*)
+│   │   └── marts/                    # Tầng Marts (fct_*, dim_*)
+│   └── tests/                        # Kiểm thử dữ liệu bổ sung
+├── infra/                            # [Rubric #3, #4, #5] IaC (CloudFormation/Terraform) & scripts dựng/giám sát/cleanup
+│   └── README.md
+├── evidence/                         # [Rubric #4] Ảnh chụp màn hình & CLI outputs nguyên bản theo tuần và MSSV
+│   ├── README.md
+│   ├── week1/
+│   │   ├── 24110009/                 # Tài khoản Learner Lab 0158-0352-7569 (Huỳnh Viết Chung)
+│   │   │   ├── 02_s3_buckets.png
+│   │   │   ├── 03_resource_tags.png
+│   │   │   ├── 05_athena_completed.png
+│   │   │   └── 06_athena_orders_10_rows.png
+│   │   └── 24110020/                 # Tài khoản Learner Lab 5489-4987-0838 (Nguyễn Bảo Huy)
+│   │       └── 04_glue_crawler.png
+│   ├── week2/ (24110009/, 24110020/)
+│   ├── week3/ (24110009/, 24110020/)
+│   └── week4/ (24110009/, 24110020/)
+├── cost/                             # [Rubric #8] Cost Explorer theo service/tag, phân tích chi phí & bằng chứng cleanup
+│   └── README.md
+├── demo/                             # [Rubric #5] Video demo trực tiếp trên AWS (≤ 10 phút) & kịch bản trình bày
+│   └── README.md
+├── report/                           # [Rubric #1] Báo cáo tiến độ & báo cáo cuối kỳ (PDF/DOCX, 15–30 trang)
+│   └── BaoCaoweek1.docx
+└── docs/                             # [Rubric #6, #7] Worklogs 4 tuần, khai báo AI & checklist nộp bài
+    ├── worklog.md                    # Phụ lục A – Nhật ký thực hành hàng tuần
+    ├── ai-usage.md                   # Phụ lục B – Khai báo sử dụng AI & bảng đóng góp
+    └── submission.md                 # Bảng đối chiếu checkpoint, rubric 100 điểm & hồ sơ cuối kỳ
+```
 
 ## Kiến trúc và tiến độ
 
-[Sơ đồ kiến trúc v1](docs/01_architecture_diagram.png) · [Bản chỉnh sửa draw.io](docs/AWS_architecture_diagram.drawio)
+[Sơ đồ kiến trúc v1](architecture/01_architecture_diagram.png) · [Bản chỉnh sửa draw.io](architecture/AWS_architecture_diagram.drawio)
 
 | Thành phần | Vai trò và lý do chọn | Trạng thái theo báo cáo |
 |---|---|---|
@@ -32,7 +75,7 @@ Hai bạn đều thực hành trên AWS. Mỗi tài khoản có tài nguyên, mi
 SELECT * FROM raw_ecommerce_db.orders LIMIT 10;
 ```
 
-Minh chứng hiện có gồm [bốn bucket](evidence/week1/02_s3_buckets.png), [resource tags](evidence/week1/03_resource_tags.png), [crawler](evidence/week1/04_glue_crawler.png), [trạng thái truy vấn](evidence/week1/05_athena_completed.png) và [kết quả 10 dòng](evidence/week1/06_athena_orders_10_rows.png).
+Minh chứng hiện có gồm [bốn bucket (`24110009`)](evidence/week1/24110009/02_s3_buckets.png), [resource tags (`24110009`)](evidence/week1/24110009/03_resource_tags.png), [crawler (`24110020`)](evidence/week1/24110020/04_glue_crawler.png), [trạng thái truy vấn (`24110009`)](evidence/week1/24110009/05_athena_completed.png) và [kết quả 10 dòng (`24110009`)](evidence/week1/24110009/06_athena_orders_10_rows.png).
 
 ## Kết thúc phiên và dọn tài nguyên
 

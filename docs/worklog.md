@@ -3,7 +3,7 @@
 ## 1. Nội dung thực hiện tuần 1
 
 - Nghiên cứu Amazon S3, AWS Glue, Amazon Athena, Amazon Redshift, Amazon EC2, IAM và dbt Core. Sau khi so sánh Athena với Redshift, nhóm chọn Athena vì phù hợp với ngân sách và giới hạn của AWS Academy Learner Lab.
-- Phân tích bộ dữ liệu Olist E-Commerce và thiết kế luồng biến đổi dữ liệu qua ba tầng Staging, Intermediate và Marts. Nhóm thể hiện luồng xử lý trên [sơ đồ kiến trúc v1](01_architecture_diagram.png) bằng draw.io.
+- Phân tích bộ dữ liệu Olist E-Commerce và thiết kế luồng biến đổi dữ liệu qua ba tầng Staging, Intermediate và Marts. Nhóm thể hiện luồng xử lý trên [sơ đồ kiến trúc v1](../architecture/01_architecture_diagram.png) bằng draw.io.
 - Cả hai thành viên trực tiếp thực hành trên tài khoản Learner Lab cá nhân tại `us-east-1`. Nhóm tạo bốn bucket S3 theo chức năng (`raw`, `results`, `marts`, `docs`) và tải dữ liệu Olist dạng CSV lên bucket `raw`.
 - Cấu hình Glue Crawler sử dụng `LabRole` có sẵn để đọc dữ liệu từ S3 và đăng ký bảng vào Glue Data Catalog. Sau đó, chạy truy vấn kiểm thử trên Athena.
 - Gắn hai thẻ `Project=Analytics-Engineering-dbt` và `Owner=24110009-24110020` cho các bucket. Tổng hợp ảnh minh chứng, cập nhật GitHub và hoàn thiện báo cáo tuần 1.
@@ -12,7 +12,7 @@
 
 - Hoàn thiện sơ đồ kiến trúc và thiết lập luồng lưu trữ, lập danh mục và truy vấn dữ liệu từ S3 qua Glue đến Athena.
 - Glue Crawler nhận diện bốn bảng trong database `raw_ecommerce_db`: `customers`, `orders`, `order_items` và `products`.
-- Truy vấn `SELECT * FROM raw_ecommerce_db.orders LIMIT 10;` hoàn tất trên Athena và trả về 10 dòng. [Kết quả truy vấn](../evidence/week1/06_athena_orders_10_rows.png)
+- Truy vấn `SELECT * FROM raw_ecommerce_db.orders LIMIT 10;` hoàn tất trên Athena và trả về 10 dòng. [Kết quả truy vấn](../evidence/week1/24110009/06_athena_orders_10_rows.png)
 - Lưu ảnh cấu hình tag, trạng thái crawler và kết quả kiểm thử trong [thư mục minh chứng tuần 1](../evidence/week1/).
 
 ## 3. Phân công công việc (Weekly Worklog)
@@ -31,13 +31,13 @@ Ngày ghi nhận lấy từ ảnh, báo cáo hoặc lịch sử Git (giờ Việ
 
 | Thành viên | Ngày ghi nhận | Công việc | Giờ | Dịch vụ / tài nguyên | Minh chứng liên quan | Vấn đề và cách xử lý |
 |---|---|---|---:|---|---|---|
-| Huy | 10/12/2026 (báo cáo) | Phân tích Olist và kiến trúc ba tầng | 2 | dbt, Athena | [Báo cáo §2.1](BaoCaoweek1.docx), [bản ngày 10/12](https://github.com/huynhvietchung/aws-dbt-analytics-engineering/commit/905d29a) | Ngân sách lab giới hạn. Nhóm chọn Athena để truy vấn dữ liệu Olist trực tiếp trên S3 và tránh duy trì cụm Redshift. |
-| Huy | 11/12/2026 (sửa sơ đồ) | Thiết kế sơ đồ | 2 | draw.io | [Sơ đồ](01_architecture_diagram.png), [commit](https://github.com/huynhvietchung/aws-dbt-analytics-engineering/commit/1102eeb) | Sơ đồ cần thể hiện cả kiến trúc dự kiến. Bản v1 mô tả EC2 chạy dbt; mục 2.3 ghi rõ EC2 dự kiến triển khai ở tuần 2. |
-| Huy | 10/12/2026 (ảnh S3 của nhóm) | Triển khai và gắn tag trên lab cá nhân | 3 | S3, Glue, Athena, LabRole | [Báo cáo §4.1](BaoCaoweek1.docx), [S3](../evidence/week1/02_s3_buckets.png), [tags](../evidence/week1/03_resource_tags.png), [crawler](../evidence/week1/04_glue_crawler.png) | Báo cáo chưa ghi nhận sự cố riêng trong phiên của Huy. Minh chứng chung thể hiện tag Project, Owner và kết quả crawler. |
-| Huy | 11/12/2026 (sửa báo cáo) | Kiểm thử, thu thập bằng chứng và rà soát báo cáo | 1,5 | Athena | [Athena](../evidence/week1/06_athena_orders_10_rows.png), [sửa báo cáo](https://github.com/huynhvietchung/aws-dbt-analytics-engineering/commit/1ce8730) | Bảng minh chứng ghi nhầm tên ảnh S3 với đuôi .jpg. Khi rà soát, nhóm đã sửa thành 02_s3_buckets.png để khớp với tệp trên GitHub. |
-| Chung | 10/12/2026 (báo cáo) | Nghiên cứu lưu trữ, catalog, truy vấn và quyền | 2 | S3, Glue, Athena, LabRole | [Báo cáo §2.1](BaoCaoweek1.docx), [bản ngày 10/12](https://github.com/huynhvietchung/aws-dbt-analytics-engineering/commit/905d29a) | Glue Crawler cần quyền đọc dữ liệu raw. Nhóm cấu hình crawler dùng LabRole có sẵn trong Learner Lab. |
-| Chung | 10/12/2026 (báo cáo) | Phân tích và rà soát kiến trúc | 2 | draw.io | [Sơ đồ](AWS_architecture_diagram.drawio) | Chạy EC2 ngay từ tuần 1 sẽ kéo dài thời gian sử dụng máy. Nhóm dành việc khởi tạo EC2 cho tuần 2, khi bắt đầu chạy dbt. |
-| Chung | 10/12/2026 (ảnh S3 của nhóm) | Triển khai và gắn tag trên lab cá nhân | 3 | S3, Glue, Athena, LabRole | [Báo cáo §4.1](BaoCaoweek1.docx), [S3](../evidence/week1/02_s3_buckets.png), [tags](../evidence/week1/03_resource_tags.png), [crawler](../evidence/week1/04_glue_crawler.png) | Báo cáo chưa ghi nhận sự cố riêng trong phiên của Chung. Kết quả kiểm tra chung cho thấy crawler đã tạo bốn bảng trong Data Catalog. |
+| Huy | 10/12/2026 (báo cáo) | Phân tích Olist và kiến trúc ba tầng | 2 | dbt, Athena | [Báo cáo §2.1](../report/BaoCaoweek1.docx), [bản ngày 10/12](https://github.com/huynhvietchung/aws-dbt-analytics-engineering/commit/905d29a) | Ngân sách lab giới hạn. Nhóm chọn Athena để truy vấn dữ liệu Olist trực tiếp trên S3 và tránh duy trì cụm Redshift. |
+| Huy | 11/12/2026 (sửa sơ đồ) | Thiết kế sơ đồ | 2 | draw.io | [Sơ đồ](../architecture/01_architecture_diagram.png), [commit](https://github.com/huynhvietchung/aws-dbt-analytics-engineering/commit/1102eeb) | Sơ đồ cần thể hiện cả kiến trúc dự kiến. Bản v1 mô tả EC2 chạy dbt; mục 2.3 ghi rõ EC2 dự kiến triển khai ở tuần 2. |
+| Huy | 10/12/2026 (ảnh S3 của nhóm) | Triển khai và gắn tag trên lab cá nhân | 3 | S3, Glue, Athena, LabRole | [Báo cáo §4.1](../report/BaoCaoweek1.docx), [S3](../evidence/week1/24110009/02_s3_buckets.png), [tags](../evidence/week1/24110009/03_resource_tags.png), [crawler](../evidence/week1/24110020/04_glue_crawler.png) | Báo cáo chưa ghi nhận sự cố riêng trong phiên của Huy. Minh chứng crawler chụp trên tài khoản `5489-4987-0838`; cần bổ sung ảnh S3, tags và Athena của Huy. |
+| Huy | 11/12/2026 (sửa báo cáo) | Kiểm thử, thu thập bằng chứng và rà soát báo cáo | 1,5 | Athena | [Athena](../evidence/week1/24110009/06_athena_orders_10_rows.png), [sửa báo cáo](https://github.com/huynhvietchung/aws-dbt-analytics-engineering/commit/1ce8730) | Bảng minh chứng ghi nhầm tên ảnh S3 với đuôi .jpg. Khi rà soát, nhóm cần cập nhật lại bảng minh chứng trong `BaoCaoweek1.docx` cho khớp tệp `.png`. |
+| Chung | 10/12/2026 (báo cáo) | Nghiên cứu lưu trữ, catalog, truy vấn và quyền | 2 | S3, Glue, Athena, LabRole | [Báo cáo §2.1](../report/BaoCaoweek1.docx), [bản ngày 10/12](https://github.com/huynhvietchung/aws-dbt-analytics-engineering/commit/905d29a) | Glue Crawler cần quyền đọc dữ liệu raw. Nhóm cấu hình crawler dùng LabRole có sẵn trong Learner Lab. |
+| Chung | 10/12/2026 (báo cáo) | Phân tích và rà soát kiến trúc | 2 | draw.io | [Sơ đồ](../architecture/AWS_architecture_diagram.drawio) | Chạy EC2 ngay từ tuần 1 sẽ kéo dài thời gian sử dụng máy. Nhóm dành việc khởi tạo EC2 cho tuần 2, khi bắt đầu chạy dbt. |
+| Chung | 10/12/2026 (ảnh S3 của nhóm) | Triển khai và gắn tag trên lab cá nhân | 3 | S3, Glue, Athena, LabRole | [Báo cáo §4.1](../report/BaoCaoweek1.docx), [S3](../evidence/week1/24110009/02_s3_buckets.png), [tags](../evidence/week1/24110009/03_resource_tags.png), [crawler](../evidence/week1/24110020/04_glue_crawler.png) | Ảnh S3, tags và Athena chụp trên tài khoản `0158-0352-7569`; cần bổ sung ảnh Glue Crawler trên tài khoản này và ảnh có đủ ngày giờ hệ thống. |
 | Chung | 10/12/2026 (commit) | Tổng hợp minh chứng, tổ chức repo và hoàn thiện báo cáo | 1,5 | GitHub | [Minh chứng](https://github.com/huynhvietchung/aws-dbt-analytics-engineering/commit/d0b28a8), [báo cáo](https://github.com/huynhvietchung/aws-dbt-analytics-engineering/commit/905d29a) | Thư mục minh chứng ban đầu viết nhầm thành `avidence/week1/`. Chung sửa đường dẫn thành `evidence/week1/` và đưa lại đủ năm ảnh. |
 
 </details>
@@ -54,7 +54,7 @@ Ngày ghi nhận lấy từ ảnh, báo cáo hoặc lịch sử Git (giờ Việ
 
 Hai thành viên sử dụng hai tài khoản AWS Academy Learner Lab có Account ID khác nhau. Mỗi thành viên theo dõi tài nguyên và chi phí trên tài khoản của mình, kiểm tra các tài nguyên còn hoạt động và thực hiện **End Lab** sau mỗi phiên làm việc.
 
-Chi tiết triển khai, sơ đồ kiến trúc và hình ảnh minh chứng có trong [báo cáo tuần 1](BaoCaoweek1.docx).
+Chi tiết triển khai, sơ đồ kiến trúc và hình ảnh minh chứng có trong [báo cáo tuần 1](../report/BaoCaoweek1.docx).
 
 ## Nhật ký các tuần tiếp theo
 
