@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: olist_raw
+    database: awsdatacatalog
+    schema: raw_ecommerce_db
+    tables:
+      - name: customers
+        identifier: customers_csv_checked
+      - name: orders
+        identifier: orders_csv_checked
+      - name: order_items
+        identifier: order_items_csv_checked
+      - name: products
+        identifier: products_csv_checked
