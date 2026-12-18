@@ -1,69 +1,151 @@
-# Analytics Engineering with dbt on Athena/Redshift
+---
 
-## 1. Nội dung thực hiện tuần 1
+# WEEK 2 – CORE IMPLEMENTATION & TESTING
 
-- Nghiên cứu Amazon S3, AWS Glue, Amazon Athena, Amazon Redshift, Amazon EC2, IAM và dbt Core. Sau khi so sánh Athena với Redshift, nhóm em chọn Athena vì phù hợp với ngân sách và giới hạn của AWS Academy Learner Lab.
-- Phân tích bộ dữ liệu Olist E-Commerce và thiết kế luồng biến đổi dữ liệu qua ba tầng Staging, Intermediate và Marts. Nhóm thể hiện luồng xử lý trên [sơ đồ kiến trúc v1](../architecture/01_architecture_diagram.png) bằng draw.io.
-- Cả hai thành viên trực tiếp thực hành trên tài khoản Learner Lab cá nhân tại `us-east-1`. Nhóm tạo bốn bucket S3 theo chức năng (`raw`, `results`, `marts`, `docs`) và tải dữ liệu Olist dạng CSV lên bucket `raw`.
-- Cấu hình Glue Crawler sử dụng `LabRole` có sẵn để đọc dữ liệu từ S3 và đăng ký bảng vào Glue Data Catalog. Sau đó, chạy truy vấn kiểm thử trên Athena.
-- Gắn hai thẻ `Project=Analytics-Engineering-dbt` và `Owner=24110009-24110020` cho các bucket. Tổng hợp ảnh minh chứng, cập nhật GitHub và hoàn thiện báo cáo tuần 1.
+## 1. Nội dung thực hiện tuần 2
+
+- Kế thừa cơ sở hạ tầng Amazon S3, AWS Glue và Amazon Athena đã triển khai trong tuần 1.
+- Cài đặt dbt Core 1.12.8 và Athena Adapter 1.11.3 trên AWS CloudShell, sử dụng Python Virtual Environment để hạn chế xung đột thư viện.
+- Cấu hình dbt Project, profiles.yml và kiểm tra kết nối Amazon Athena bằng dbt debug.
+- Xây dựng 9 dbt Models theo kiến trúc ba tầng:
+  - Staging: stg_customers, stg_orders, stg_order_items, stg_products.
+  - Intermediate: int_order_details, int_customer_orders.
+  - Marts: mart_daily_revenue, mart_product_performance, mart_customer_summary.
+- Xây dựng Data Quality Tests gồm unique, not_null, relationships và các Singular Tests tùy chỉnh.
+- Thực thi dbt build, tạo dbt Docs, Data Lineage Graph và kiểm chứng kết quả trên Amazon Athena.
+- Xây dựng các script hỗ trợ thiết lập môi trường, kiểm tra AWS và thực thi dbt trong thư mục infra/.
+- Quản lý mã nguồn bằng Feature Branch, Pull Request và Merge trên GitHub.
+- Thu thập hình ảnh minh chứng và tổng hợp báo cáo tuần 2.
 
 ## 2. Kết quả đạt được
 
-- Hoàn thiện sơ đồ kiến trúc và thiết lập luồng lưu trữ, lập danh mục và truy vấn dữ liệu từ S3 qua Glue đến Athena.
-- Glue Crawler nhận diện bốn bảng trong database `raw_ecommerce_db`: `customers`, `orders`, `order_items` và `products`.
-- Truy vấn `SELECT * FROM raw_ecommerce_db.orders LIMIT 10;` hoàn tất trên Athena và trả về 10 dòng. [Kết quả truy vấn](../evidence/week1/24110009/06_athena_orders_10_rows.png)
-- Lưu ảnh cấu hình tag, trạng thái crawler và kết quả kiểm thử trong [thư mục minh chứng tuần 1](../evidence/week1/).
+- Kết nối thành công dbt với Amazon Athena.
+- Hoàn thiện 9 dbt Models gồm 4 Staging, 2 Intermediate và 3 Marts Models.
+- Triển khai thành công 6 SQL Views và 3 SQL Tables.
+- Thực thi thành công 24 Data Quality Tests tại thời điểm ghi nhận minh chứng.
+- Kết quả dbt build: PASS=33, WARN=0, ERROR=0, SKIP=0, TOTAL=33.
+- Thời gian thực thi dbt build: 45,66 giây.
+- Tạo thành công dbt Data Lineage Graph.
+- Hoàn thiện bộ Infrastructure Scripts và tài liệu hướng dẫn tái lập môi trường.
+- Merge thành công Pull Request #1 và Pull Request #2 vào nhánh main.
+
+### Kết quả các bảng Marts
+
+| Bảng dữ liệu | Số dòng ghi nhận | Chức năng |
+|---|---:|---|
+| mart_daily_revenue | 612 | Phân tích doanh thu theo ngày |
+| mart_product_performance | 32.216 | Phân tích hiệu suất sản phẩm |
+| mart_customer_summary | 93.358 | Tổng hợp hành vi mua hàng của khách hàng |
+
+Các bảng được kiểm chứng trên Amazon Athena trong schema `olist_analytics`.
+
+Lưu ý: Số lượng tests được ghi nhận theo lần thực thi dbt build có minh chứng. Cần chạy lại trên phiên bản main mới nhất để xác nhận số lượng tests hiện tại.
 
 ## 3. Phân công công việc (Weekly Worklog)
 
 | Thành viên (MSSV) | Vai trò | Chi tiết công việc thực hiện | Tổng giờ |
 |---|---|---|---:|
-| Nguyễn Bảo Huy (24110020) | Trưởng nhóm (Data & Docs) | **2 giờ** – Nghiên cứu kiến trúc dbt-athena, cấu trúc ba tầng dữ liệu (Staging, Intermediate, Marts) và phân tích bộ dữ liệu Olist.<br>**2 giờ** – Thiết kế luồng xử lý và hoàn thiện sơ đồ kiến trúc hệ thống bằng draw.io.<br>**3 giờ** – Trực tiếp triển khai S3, Glue và Athena trên AWS Learner Lab cá nhân, sử dụng IAM LabRole và gắn Resource Tags.<br>**1,5 giờ** – Kiểm thử, thu thập minh chứng, rà soát và nộp báo cáo tuần 1. | **8,5 giờ** |
-| Huỳnh Viết Chung (24110009) | Thành viên (Cloud & Infra) | **2 giờ** – Nghiên cứu Amazon S3, AWS Glue Crawler/Data Catalog, Amazon Athena và quyền IAM LabRole.<br>**2 giờ** – Tham gia phân tích, thiết kế và rà soát kiến trúc hệ thống.<br>**3 giờ** – Trực tiếp triển khai S3, Glue và Athena trên AWS Learner Lab cá nhân, sử dụng IAM LabRole và gắn Resource Tags.<br>**1,5 giờ** – Tổng hợp minh chứng, tổ chức repo GitHub và hoàn thiện báo cáo. | **8,5 giờ** |
+| Nguyễn Bảo Huy (24110020) | Trưởng nhóm (Data & Docs) | **1,5 giờ** – Cài đặt dbt Core, Athena Adapter, cấu hình và kiểm tra kết nối Athena.<br>**2 giờ** – Xây dựng 2 Intermediate Models, tích hợp dữ liệu từ Staging Layer.<br>**2 giờ** – Xây dựng 3 Marts Models phục vụ phân tích doanh thu, sản phẩm và khách hàng.<br>**1,5 giờ** – Xây dựng Data Quality Tests, thực thi dbt build và kiểm chứng kết quả trên Athena.<br>**1,5 giờ** – Tạo dbt Docs, Data Lineage Graph, thu thập 8 hình ảnh minh chứng và tổng hợp kết quả. | **8,5 giờ** |
+| Huỳnh Viết Chung (24110009) | Thành viên (Cloud & Infra) | **1,5 giờ** – Thiết lập môi trường AWS CloudShell, cấu hình và kiểm tra kết nối dbt với Athena.<br>**2 giờ** – Xây dựng 4 Staging Models, khai báo Sources và chuẩn hóa dữ liệu.<br>**1,5 giờ** – Xây dựng và kiểm tra 16 Data Quality Tests thuộc Staging Layer.<br>**2 giờ** – Xây dựng Infrastructure Scripts, cấu hình mẫu và tài liệu hướng dẫn triển khai.<br>**1,5 giờ** – Quản lý GitHub, tạo và merge Pull Request, đồng bộ mã nguồn và tổng hợp minh chứng. | **8,5 giờ** |
 
 **Tổng thời gian của nhóm: 17 giờ công** (Huy 8,5 giờ và Chung 8,5 giờ).
 
+Thời gian phân bổ theo từng công việc là số liệu tổng hợp dự kiến, cần đối chiếu với thời gian thực hành thực tế của từng thành viên.
+
 <details>
-<summary>Minh chứng tuần 1, ngày ghi nhận và cách xử lý</summary>
+<summary>Minh chứng tuần 2, công việc và cách xử lý</summary>
 
-Ngày ghi nhận tổng hợp từ ảnh minh chứng, báo cáo và lịch sử Git (giờ Việt Nam). Các bước triển khai chính được cả hai thành viên thực hiện song song trên hai tài khoản AWS Academy Learner Lab cá nhân; bộ ảnh minh chứng đại diện được lưu và đối chiếu tại `evidence/week1/`.
+Các thành viên thực hiện công việc trên hai tài khoản AWS Academy Learner Lab cá nhân. Minh chứng được tổ chức theo MSSV tại thư mục evidence/week2/.
 
-| Thành viên | Ngày ghi nhận | Công việc | Giờ | Dịch vụ / tài nguyên | Minh chứng liên quan | Vấn đề và cách xử lý |
-|---|---|---|---:|---|---|---|
-| Huy | 10/12/2026 (báo cáo) | Phân tích Olist và kiến trúc ba tầng | 2 | dbt, Athena | [Báo cáo §2.1](../report/BaoCaoweek1.docx), [bản ngày 10/12](https://github.com/huynhvietchung/aws-dbt-analytics-engineering/commit/905d29a) | Ngân sách lab giới hạn. Nhóm chọn Athena để truy vấn dữ liệu Olist trực tiếp trên S3 và tránh duy trì cụm Redshift. |
-| Huy | 11/12/2026 (sửa sơ đồ) | Thiết kế sơ đồ | 2 | draw.io | [Sơ đồ](../architecture/01_architecture_diagram.png), [commit](https://github.com/huynhvietchung/aws-dbt-analytics-engineering/commit/1102eeb) | Sơ đồ cần thể hiện cả kiến trúc dự kiến. Bản v1 mô tả EC2 chạy dbt; mục 2.3 ghi rõ EC2 dự kiến triển khai ở tuần 2. |
-| Huy | 10/12/2026 (ảnh S3 của nhóm) | Triển khai và gắn tag trên lab cá nhân | 3 | S3, Glue, Athena, LabRole | [Báo cáo §4.1](../report/BaoCaoweek1.docx), [S3](../evidence/week1/24110009/02_s3_buckets.png), [tags](../evidence/week1/24110009/03_resource_tags.png), [crawler](../evidence/week1/24110020/04_glue_crawler.png) | Cấu hình Glue Crawler `olist-raw-crawler` với IAM `LabRole` trên tài khoản `5489-4987-0838` để quét tự động schema 4 tệp CSV từ S3 Raw Bucket vào `raw_ecommerce_db`. |
-| Huy | 11/12/2026 (sửa báo cáo) | Kiểm thử, thu thập bằng chứng và rà soát báo cáo | 1,5 | Athena | [Athena](../evidence/week1/24110009/06_athena_orders_10_rows.png), [sửa báo cáo](https://github.com/huynhvietchung/aws-dbt-analytics-engineering/commit/1ce8730) | Bảng minh chứng ban đầu ghi nhầm đuôi ảnh S3 thành `.jpg`. Nhóm đã rà soát và đồng bộ lại tên tệp `.png` cho khớp thực tế. |
-| Chung | 10/12/2026 (báo cáo) | Nghiên cứu lưu trữ, catalog, truy vấn và quyền | 2 | S3, Glue, Athena, LabRole | [Báo cáo §2.1](../report/BaoCaoweek1.docx), [bản ngày 10/12](https://github.com/huynhvietchung/aws-dbt-analytics-engineering/commit/905d29a) | Glue Crawler cần quyền đọc dữ liệu raw. Nhóm cấu hình crawler dùng `LabRole` có sẵn trong Learner Lab. |
-| Chung | 10/12/2026 (báo cáo) | Phân tích và rà soát kiến trúc | 2 | draw.io | [Sơ đồ](../architecture/AWS_architecture_diagram.drawio) | Chạy EC2 ngay từ tuần 1 sẽ kéo dài thời gian sử dụng máy. Nhóm dành việc khởi tạo EC2 cho tuần 2, khi bắt đầu chạy dbt. |
-| Chung | 10/12/2026 (ảnh S3 của nhóm) | Triển khai và gắn tag trên lab cá nhân | 3 | S3, Glue, Athena, LabRole | [Báo cáo §4.1](../report/BaoCaoweek1.docx), [S3](../evidence/week1/24110009/02_s3_buckets.png), [tags](../evidence/week1/24110009/03_resource_tags.png), [crawler](../evidence/week1/24110020/04_glue_crawler.png) | Khởi tạo 4 bucket S3 với Block Public Access, gắn tags `Project`/`Owner` và kiểm thử truy vấn Athena trên tài khoản `0158-0352-7569`; ghi nhận lưu ý bỏ qua dòng tiêu đề CSV khi xử lý ở bước dbt Tuần 2. |
-| Chung | 10/12/2026 (commit) | Tổng hợp minh chứng, tổ chức repo và hoàn thiện báo cáo | 1,5 | GitHub | [Minh chứng](https://github.com/huynhvietchung/aws-dbt-analytics-engineering/commit/d0b28a8), [báo cáo](https://github.com/huynhvietchung/aws-dbt-analytics-engineering/commit/905d29a) | Thư mục minh chứng ban đầu đặt tên nhầm thành `avidence/week1/`. Chung đã chuẩn hóa lại đường dẫn thành `evidence/week1/` và cập nhật đủ bộ ảnh minh chứng. |
+| Thành viên | Công việc | Giờ | Dịch vụ / tài nguyên | Minh chứng liên quan | Vấn đề và cách xử lý |
+|---|---|---:|---|---|---|
+| Huy | Cài đặt dbt và kiểm tra kết nối | 1,5 | CloudShell, Python, Athena | [Minh chứng Huy](../evidence/week2/24110020/) | Xung đột thư viện click với AWS SAM CLI. Sử dụng Python Virtual Environment để cô lập môi trường dbt. |
+| Huy | Xây dựng Intermediate Models | 2 | dbt, Athena, SQL | [Intermediate Models](../dbt/models/intermediate/) | Kiểm tra khóa liên kết giữa đơn hàng, khách hàng và sản phẩm để hạn chế sai lệch dữ liệu. |
+| Huy | Xây dựng Marts Models | 2 | dbt, Athena, S3 | [Marts Models](../dbt/models/marts/) | Tổng hợp dữ liệu theo ngày, sản phẩm và khách hàng; kiểm tra kết quả tính toán. |
+| Huy | Kiểm thử và thực thi dbt build | 1,5 | dbt, Athena | [Data Quality Tests](../dbt/tests/), [Minh chứng](../evidence/week2/24110020/) | Kiểm tra tính toàn vẹn dữ liệu, giá trị NULL, trùng lặp và tính nhất quán doanh thu. Kết quả build PASS=33, ERROR=0. |
+| Huy | Tạo tài liệu và tổng hợp minh chứng | 1,5 | dbt Docs, GitHub | [Minh chứng Huy](../evidence/week2/24110020/) | Tạo Data Lineage Graph, đối chiếu kết quả truy vấn và tổng hợp 8 hình ảnh minh chứng. |
+| Chung | Thiết lập môi trường dbt | 1,5 | CloudShell, Athena, IAM LabRole | [Minh chứng Chung](../evidence/week2/24110009/) | Điều chỉnh cấu hình kết nối và tên S3 Buckets phù hợp với tài khoản Learner Lab cá nhân. |
+| Chung | Xây dựng Staging Models | 2 | dbt, Athena, Glue, SQL | [Staging Models](../dbt/models/staging/) | Chuẩn hóa kiểu dữ liệu, tên cột và xử lý dữ liệu CSV nguồn. |
+| Chung | Xây dựng Staging Tests | 1,5 | dbt, Athena | [Pull Request #1](https://github.com/huynhvietchung/aws-dbt-analytics-engineering/pull/1) | Kiểm tra tính duy nhất, dữ liệu NULL và quan hệ giữa các bảng nguồn. |
+| Chung | Xây dựng Infrastructure Scripts | 2 | Bash, CloudShell, Python | [Infrastructure](../infra/), [Pull Request #2](https://github.com/huynhvietchung/aws-dbt-analytics-engineering/pull/2) | Tạo script và cấu hình mẫu để hỗ trợ tái lập hệ thống trên hai tài khoản AWS khác nhau. |
+| Chung | Quản lý GitHub và tổng hợp minh chứng | 1,5 | Git, GitHub, CloudShell | [PR #1](https://github.com/huynhvietchung/aws-dbt-analytics-engineering/pull/1), [PR #2](https://github.com/huynhvietchung/aws-dbt-analytics-engineering/pull/2) | Xử lý lỗi EOFError trong quá trình xác nhận merge, sau đó merge thành công và đồng bộ nhánh main trên CloudShell. |
+
+### Infrastructure Scripts đã hoàn thiện
+
+| Tệp | Chức năng |
+|---|---|
+| setup_environment.sh | Thiết lập môi trường Python và dbt |
+| check_aws.sh | Kiểm tra môi trường và tài nguyên AWS |
+| run_dbt.sh | Kiểm tra kết nối và thực thi dbt |
+| profiles.yml.example | Cấu hình kết nối Athena mẫu |
+| README.md | Tài liệu hướng dẫn thiết lập và triển khai |
+
+Chi tiết tại [Infrastructure Documentation](../infra/README.md).
+
+### Thư mục minh chứng
+
+- [Nguyễn Bảo Huy – 24110020](../evidence/week2/24110020/)
+- [Huỳnh Viết Chung – 24110009](../evidence/week2/24110009/)
 
 </details>
 
-## 4. Kế hoạch triển khai tuần 2
+## 4. Vấn đề phát sinh và điều chỉnh kế hoạch
 
-- Khởi tạo EC2 trong VPC, chọn subnet, cấu hình security group và gắn `LabInstanceProfile`.
-- Cài dbt Core cùng adapter `dbt-athena-community`, khởi tạo dự án và cấu hình kết nối với Athena.
-- Xây dựng các mô hình SQL theo ba tầng Staging, Intermediate và Marts. Kiểm thử chất lượng dữ liệu bằng `unique`, `not_null`, `relationships` và `accepted_values`.
-- Chuẩn bị tài liệu dbt và sơ đồ quan hệ phụ thuộc giữa các mô hình (data lineage).
-- Cấu hình cron để chạy dbt theo lịch khi EC2 hoạt động và nghiên cứu cách theo dõi các lần chạy bằng CloudWatch.
+- Sử dụng AWS CloudShell thay cho Amazon EC2 trong tuần 2 để đơn giản hóa quá trình triển khai và hạn chế chi phí.
+- Sử dụng Python Virtual Environment để xử lý xung đột thư viện trong quá trình cài đặt dbt.
+- Điều chỉnh cấu hình dbt và tên tài nguyên AWS phù hợp với từng tài khoản Learner Lab.
+- Kiểm tra sự tương thích giữa các bảng nguồn trong Glue Data Catalog và khai báo Sources của dbt.
+- Xử lý lỗi trong quá trình merge Pull Request và đồng bộ mã nguồn GitHub.
+- Chuyển nội dung Scheduled Runs, EC2 và CloudWatch sang kế hoạch triển khai tuần 3.
+- Cần kiểm tra lại số lượng Data Quality Tests trên phiên bản main mới nhất.
 
-## 5. Quản lý tài nguyên
+## 5. Kế hoạch triển khai tuần 3
 
-Nhóm em sử dụng hai tài khoản AWS Academy Learner Lab có Account ID khác nhau. Mỗi thành viên theo dõi tài nguyên và chi phí trên tài khoản của mình, kiểm tra các tài nguyên còn hoạt động và thực hiện **End Lab** sau mỗi phiên làm việc.
+- Tích hợp và kiểm thử toàn bộ dbt Pipeline.
+- Kiểm tra khả năng tái lập hệ thống trên hai tài khoản AWS Learner Lab.
+- Triển khai Scheduled Runs để tự động thực thi dbt.
+- Nghiên cứu sử dụng Amazon EC2 và cron phù hợp với giới hạn Learner Lab.
+- Tích hợp Amazon CloudWatch để giám sát trạng thái thực thi và lưu trữ log.
+- Triển khai dbt Docs lên Amazon S3.
+- Rà soát bảo mật S3, IAM LabRole và quyền truy cập Athena, Glue.
+- Hoàn thiện Infrastructure Scripts và IaC nếu môi trường hỗ trợ.
+- Cập nhật sơ đồ kiến trúc, tài liệu và hình ảnh minh chứng.
 
-Chi tiết triển khai, sơ đồ kiến trúc và hình ảnh minh chứng có trong [báo cáo tuần 1](../report/BaoCaoweek1.docx).
+## 6. Quản lý tài nguyên
+
+- Hai thành viên tiếp tục sử dụng tài khoản AWS Academy Learner Lab cá nhân tại Region us-east-1.
+- Sử dụng quyền IAM LabRole có sẵn, không tạo IAM User hoặc IAM Role mới.
+- Duy trì Resource Tags:
+  - Project=Analytics-Engineering-dbt
+  - Owner=24110009-24110020
+- Không lưu AWS Credentials, Access Keys hoặc GitHub Token trên repository.
+- Theo dõi tài nguyên và ngân sách 50 USD của từng thành viên.
+- Kiểm tra các tài nguyên còn hoạt động và thực hiện End Lab sau mỗi phiên làm việc.
+
+## 7. AI hỗ trợ
+
+Nhóm sử dụng ChatGPT để hỗ trợ phân chia công việc, xây dựng dbt Models, Data Quality Tests, Infrastructure Scripts, xử lý lỗi và tổng hợp báo cáo tuần 2.
+
+Hai thành viên trực tiếp điều chỉnh mã nguồn, triển khai, kiểm thử và xác minh kết quả trên AWS Academy Learner Lab.
+
+Chi tiết tại [Khai báo sử dụng AI](ai-usage.md).
+
+---
+
+## Tổng hợp thời gian thực hiện đồ án
+
+| Tuần | Nguyễn Bảo Huy (24110020) | Huỳnh Viết Chung (24110009) | Tổng giờ công | Trạng thái |
+|---|---:|---:|---:|---|
+| Week 1 | 8,5 giờ | 8,5 giờ | 17 giờ | Hoàn thành |
+| Week 2 | 8,5 giờ | 8,5 giờ | 17 giờ | Hoàn thành chức năng cốt lõi |
+| Week 3 | — | — | — | Chưa thực hiện |
+| Week 4 | — | — | — | Chưa thực hiện |
+| **Tổng cộng tạm tính** | **17 giờ** | **17 giờ** | **34 giờ** | |
 
 ## Nhật ký các tuần tiếp theo
 
-Cập nhật chi tiết theo từng phiên làm việc và tổng hợp số giờ thực hiện của từng thành viên trong các tuần tiếp theo.
-
 | Tuần | Thành viên | Ngày | Công việc thực hiện | Giờ | Dịch vụ / tài nguyên | File minh chứng / commit | Vấn đề và cách xử lý |
 |---|---|---|---|---:|---|---|---|
-| 2 | Huy | | | | | | |
-| 2 | Chung | | | | | | |
 | 3 | Huy | | | | | | |
 | 3 | Chung | | | | | | |
 | 4 | Huy | | | | | | |
