@@ -1,5 +1,3 @@
----
-
 # WEEK 2 – CORE IMPLEMENTATION & TESTING
 
 ## 1. Nội dung thực hiện tuần 2
