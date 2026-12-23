@@ -65,6 +65,7 @@ aws-dbt-analytics-engineering/
 │   ├── setup_environment.sh
 │   ├── check_aws.sh
 │   ├── run_dbt.sh
+│   ├── deploy_docs.sh
 │   └── profiles.yml.example
 ├── evidence/
 │   ├── README.md
@@ -75,6 +76,8 @@ aws-dbt-analytics-engineering/
 │   │   ├── 24110009/
 │   │   └── 24110020/
 │   ├── week3/
+│   │   ├── 24110009/
+│   │   └── 24110020/
 │   └── week4/
 ├── cost/
 │   └── README.md
@@ -85,6 +88,7 @@ aws-dbt-analytics-engineering/
 └── docs/
     ├── worklog.md
     ├── ai-usage.md
+    ├── security_review.md
     └── submission.md
 ```
 
@@ -137,7 +141,7 @@ Olist E-Commerce Dataset (CSV)
 | Shell Scripts | Hỗ trợ thiết lập và tái lập môi trường | Hoàn thành mã nguồn |
 | Amazon EC2 / Scheduled Runs | Tự động thực thi dbt theo lịch | Kế hoạch tuần 3 |
 | Amazon CloudWatch | Giám sát và lưu trữ log | Kế hoạch tuần 3 |
-| S3 Docs Hosting | Lưu trữ tài liệu dbt | Kế hoạch tuần 3 |
+| S3 Docs Hosting | Lưu trữ tài liệu dbt tĩnh (`--static`) và truy cập qua Presigned URL | Hoàn thành |
 
 ## Tiến độ thực hiện
 
@@ -145,7 +149,7 @@ Olist E-Commerce Dataset (CSV)
 |---|---|---|
 | Week 1 | Thiết kế kiến trúc, thiết lập AWS, S3, Glue, Athena và Resource Tags | Hoàn thành |
 | Week 2 | Xây dựng dbt Models, Data Quality Tests, Data Lineage và Infrastructure Scripts | Hoàn thành phần chức năng cốt lõi |
-| Week 3 | Tích hợp, bảo mật, tự động hóa và giám sát hệ thống | Chưa thực hiện |
+| Week 3 | Tích hợp, bảo mật, tự động hóa và giám sát hệ thống | Hoàn thành |
 | Week 4 | Kiểm thử tổng thể, phân tích chi phí, cleanup, báo cáo và demo | Chưa thực hiện |
 
 ## Week 1 – Architecture & AWS Foundation
@@ -231,16 +235,16 @@ Các bài kiểm thử được sử dụng:
 
 ### Kết quả dbt build
 
-Kết quả thực thi được ghi nhận trong minh chứng tuần 2:
+Kết quả thực thi tái lập trên nhánh `main` được ghi nhận trong minh chứng tuần 3 (`01_repro_dbt_build.png`):
 
 ```text
-PASS=33
+PASS=37
 WARN=0
 ERROR=0
 SKIP=0
-TOTAL=33
+TOTAL=37
 
-Execution time: 45.66 seconds
+Execution time: 45.49 seconds
 ```
 
 | Thành phần | Số lượng |
@@ -251,10 +255,8 @@ Execution time: 45.66 seconds
 | Tổng dbt Models | 9 |
 | SQL Views | 6 |
 | SQL Tables | 3 |
-| Tests thực thi thành công | 24 |
+| Tests thực thi thành công | 28 |
 | Errors | 0 |
-
-Lưu ý: Số lượng tests trên là kết quả tại thời điểm chụp minh chứng. Cần thực thi lại dbt build trên phiên bản main mới nhất để xác nhận số lượng tests hiện tại.
 
 ### Kết quả truy vấn Amazon Athena
 
@@ -410,17 +412,22 @@ LIMIT 10;
 
 ## Week 3 – Integration, Security & Automation
 
-### Kế hoạch thực hiện
+### Kế hoạch & Kết quả thực hiện
 
-- Tích hợp và kiểm thử toàn bộ dbt Pipeline.
+- Tích hợp và kiểm thử tái lập toàn bộ dbt Pipeline từ `main` (`PASS=37`: 9 models, 28 data tests).
 - Kiểm tra khả năng tái lập hệ thống trên hai tài khoản Learner Lab.
-- Triển khai Scheduled Runs cho dbt.
-- Nghiên cứu sử dụng Amazon EC2 và cron phù hợp với giới hạn Learner Lab.
-- Tích hợp Amazon CloudWatch để giám sát và lưu trữ log.
-- Triển khai dbt Docs lên Amazon S3.
-- Rà soát IAM, S3 Security và quyền truy cập dữ liệu.
-- Hoàn thiện Infrastructure Scripts và IaC nếu môi trường hỗ trợ.
+- Triển khai Scheduled Runs cho dbt trên Amazon EC2 (`t3.micro`, `LabInstanceProfile`) với cron.
+- Tích hợp Amazon CloudWatch Logs (`/aws-dbt/scheduled-runs`) để giám sát và lưu trữ log.
+- Triển khai dbt Docs tĩnh (`--static`) lên Amazon S3 Docs Bucket qua `infra/deploy_docs.sh` và chia sẻ bằng Presigned URL (24h).
+- Rà soát bảo mật S3 (Block Public Access, SSE-S3/AES256), IAM (`LabRole` / `LabInstanceProfile`), GitHub repo, Glue và Athena Workgroup `primary`.
+- Hoàn thiện Infrastructure Scripts và IaC trong giới hạn Learner Lab.
 - Cập nhật sơ đồ kiến trúc, tài liệu và hình ảnh minh chứng.
+
+### Tài liệu & Minh chứng tuần 3
+
+- [Security Review](docs/security_review.md)
+- [Minh chứng 24110020](evidence/week3/24110020/)
+- [Minh chứng 24110009](evidence/week3/24110009/)
 
 ## Week 4 – Final Testing, Cost & Demo
 
