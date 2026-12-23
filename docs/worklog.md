@@ -136,9 +136,16 @@ Chi tiết tại [Khai báo sử dụng AI](ai-usage.md).
 |---|---:|---:|---:|---|
 | Week 1 | 8,5 giờ | 8,5 giờ | 17 giờ | Hoàn thành |
 | Week 2 | 8,5 giờ | 8,5 giờ | 17 giờ | Hoàn thành chức năng cốt lõi |
-| Week 3 | — | — | — | Chưa thực hiện |
+| Week 3 | — | — | — | Hoàn thành |
 | Week 4 | — | — | — | Chưa thực hiện |
 | **Tổng cộng tạm tính** | **17 giờ** | **17 giờ** | **34 giờ** | |
+
+## Week 3 – Integration, Security & Automation
+
+| Thành viên | Công việc thực hiện | Sản phẩm / Minh chứng |
+|---|---|---|
+| Nguyễn Bảo Huy (24110020) | - Kiểm tra tái lập hệ thống từ `main` và chốt `dbt build` (9 models, 28 tests).<br>- Viết script `infra/deploy_docs.sh`, triển khai dbt Docs (`--static`) lên S3 Docs Bucket và tạo Presigned URL.<br>- Rà soát bảo mật S3, IAM (`LabRole`), GitHub repo, Glue và cấu hình Athena Workgroup `primary`.<br>- Cập nhật sơ đồ kiến trúc Draw.io, `README.md`, `docs/security_review.md` và `docs/worklog.md`. | `infra/deploy_docs.sh`, `docs/security_review.md`, `evidence/week3/24110020/` |
+| Huỳnh Viết Chung (24110009) | - Kiểm tra tái lập hệ thống từ `main` trên tài khoản cá nhân.<br>- Triển khai EC2 (`t3.micro`, `LabInstanceProfile`) + Cron chạy định kỳ `dbt build`.<br>- Tích hợp CloudWatch Logs (`/aws-dbt/scheduled-runs`) và thiết lập CI (`.github/workflows/dbt_ci.yml`).<br>- Triển khai thử nghiệm IaC (CloudFormation) trong giới hạn Learner Lab. | `infra/scheduled_dbt_run.sh`, `infra/iac/`, `.github/workflows/dbt_ci.yml`, `evidence/week3/24110009/` |
 
 ## Nhật ký các tuần tiếp theo
 
