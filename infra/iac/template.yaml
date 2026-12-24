@@ -1,0 +1,117 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Scheduled dbt build on a small EC2 instance for AWS Academy Learner Lab.
+Parameters:
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+  SubnetId:
+    Type: AWS::EC2::Subnet::Id
+    Description: Public subnet in the default VPC, needed for package/repository access.
+  InstanceType:
+    Type: String
+    Default: t3.micro
+    AllowedValues: [t3.micro]
+  RepositoryUrl:
+    Type: String
+    Default: https://github.com/huynhvietchung/aws-dbt-analytics-engineering.git
+  RepositoryBranch:
+    Type: String
+    Default: main
+  ResultsBucket:
+    Type: String
+    Default: dbt-athena-results-24110009-24110020
+  MartsBucket:
+    Type: String
+    Default: dbt-athena-marts-24110009-24110020
+Resources:
+  ScheduledRunsLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws-dbt/scheduled-runs
+      RetentionInDays: 7
+  DbtSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Egress only for dbt schedule worker; no inbound SSH.
+      VpcId: !Ref VpcId
+      SecurityGroupEgress:
+        - IpProtocol: -1
+          CidrIp: 0.0.0.0/0
+      Tags:
+        - Key: Name
+          Value: aws-dbt-scheduled-worker
+  DbtWorker:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Sub '{{resolve:ssm:/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64}}'
+      InstanceType: !Ref InstanceType
+      IamInstanceProfile: LabInstanceProfile
+      NetworkInterfaces:
+        - DeviceIndex: 0
+          AssociatePublicIpAddress: true
+          SubnetId: !Ref SubnetId
+          GroupSet: [!Ref DbtSecurityGroup]
+      MetadataOptions:
+        HttpTokens: required
+      BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs:
+            VolumeSize: 8
+            VolumeType: gp3
+            Encrypted: true
+            DeleteOnTermination: true
+      Tags:
+        - Key: Name
+          Value: aws-dbt-scheduled-worker
+        - Key: Project
+          Value: aws-dbt-analytics-engineering
+      UserData:
+        Fn::Base64: !Sub |
+          #!/bin/bash
+          set -euxo pipefail
+          dnf install -y git python3.11 python3.11-pip cronie amazon-cloudwatch-agent
+          systemctl enable --now crond
+          install -d -o ec2-user -g ec2-user /opt/aws-dbt
+          git clone --depth 1 --branch '${RepositoryBranch}' '${RepositoryUrl}' /opt/aws-dbt/repo
+          python3.11 -m venv /home/ec2-user/dbt-venv
+          /home/ec2-user/dbt-venv/bin/pip install --upgrade pip
+          /home/ec2-user/dbt-venv/bin/pip install 'dbt-core==1.12.8' 'dbt-athena==1.11.3'
+          install -d -o ec2-user -g ec2-user /home/ec2-user/.dbt
+          cp /opt/aws-dbt/repo/infra/profiles.yml.example /home/ec2-user/.dbt/profiles.yml
+          chown -R ec2-user:ec2-user /home/ec2-user/dbt-venv /home/ec2-user/.dbt /opt/aws-dbt/repo
+          cat >/etc/profile.d/dbt-schedule.sh <<'EOF'
+          export AWS_REGION='${AWS::Region}'
+          export DBT_S3_STAGING_DIR='s3://${ResultsBucket}/dbt-staging/'
+          export DBT_S3_DATA_DIR='s3://${MartsBucket}/'
+          export DBT_LOG_GROUP='/aws-dbt/scheduled-runs'
+          EOF
+          chmod 0644 /etc/profile.d/dbt-schedule.sh
+          cat >/usr/local/bin/scheduled_dbt_run.sh <<'EOF'
+          #!/usr/bin/env bash
+          set -Eeuo pipefail
+          export AWS_REGION='${AWS::Region}'
+          export DBT_S3_STAGING_DIR='s3://${ResultsBucket}/dbt-staging/'
+          export DBT_S3_DATA_DIR='s3://${MartsBucket}/'
+          export DBT_LOG_GROUP='/aws-dbt/scheduled-runs'
+          source /home/ec2-user/dbt-venv/bin/activate
+          cd /opt/aws-dbt/repo
+          /home/ec2-user/dbt-venv/bin/dbt build --project-dir dbt --profiles-dir /home/ec2-user/.dbt
+          EOF
+          chmod 0755 /usr/local/bin/scheduled_dbt_run.sh
+          printf '%s\n' '0 2 * * * root /usr/local/bin/scheduled_dbt_run.sh >> /var/log/dbt-scheduled.log 2>&1' >/etc/cron.d/scheduled-dbt
+          chmod 0644 /etc/cron.d/scheduled-dbt
+          cat >/opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json <<'EOF'
+          {"logs":{"logs_collected":{"files":{"collect_list":[{"file_path":"/var/log/dbt-scheduled.log","log_group_name":"/aws-dbt/scheduled-runs","log_stream_name":"{instance_id}","timezone":"UTC"}]}}}}
+          EOF
+          /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl -a fetch-config -m ec2 -c file:/opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json -s || true
+          touch /var/log/dbt-scheduled.log
+          chown ec2-user:ec2-user /var/log/dbt-scheduled.log
+Outputs:
+  InstanceId:
+    Description: Scheduled dbt EC2 instance ID.
+    Value: !Ref DbtWorker
+  LogGroup:
+    Description: CloudWatch log group.
+    Value: !Ref ScheduledRunsLogGroup
+
+
+
