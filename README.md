@@ -28,13 +28,16 @@ Hai thành viên đều trực tiếp thực hành trên AWS. Mỗi tài khoản
 - dbt Athena Adapter 1.11.3
 - Python Virtual Environment
 - SQL, YAML, Bash
-- Git & GitHub
-- Amazon EC2 và CloudWatch (kế hoạch tuần 3)
+- Git & GitHub (GitHub Actions CI)
+- Amazon EC2 (Cron Scheduler), Amazon CloudWatch Logs và AWS CloudFormation (IaC)
 
 ## Cấu trúc thư mục (theo Rubric)
 
 ```text
 aws-dbt-analytics-engineering/
+├── .github/
+│   └── workflows/
+│       └── dbt_ci.yml
 ├── .gitignore
 ├── README.md
 ├── architecture/
@@ -66,7 +69,11 @@ aws-dbt-analytics-engineering/
 │   ├── check_aws.sh
 │   ├── run_dbt.sh
 │   ├── deploy_docs.sh
-│   └── profiles.yml.example
+│   ├── scheduled_dbt_run.sh
+│   ├── profiles.yml.example
+│   └── iac/
+│       ├── README.md
+│       └── template.yaml
 ├── evidence/
 │   ├── README.md
 │   ├── week1/
@@ -80,9 +87,11 @@ aws-dbt-analytics-engineering/
 │   │   └── 24110020/
 │   └── week4/
 ├── cost/
-│   └── README.md
-├── demo/
-│   └── README.md
+│   ├── README.md
+│   ├── week1_budget_24110009.png
+│   ├── week1_budget_24110020.png
+│   ├── week2_budget_24110009.png
+│   └── week2_budget_24110020.png
 ├── report/
 │   └── BaoCaoweek1.docx
 └── docs/
@@ -137,10 +146,12 @@ Olist E-Commerce Dataset (CSV)
 | Amazon Athena | Truy vấn và kiểm chứng dữ liệu | Hoàn thành |
 | AWS CloudShell | Môi trường cài đặt và thực thi dbt | Hoàn thành |
 | dbt Core | Biến đổi và kiểm thử dữ liệu | Hoàn thành |
-| dbt Docs | Tài liệu mô hình và Data Lineage Graph | Đã tạo |
-| Shell Scripts | Hỗ trợ thiết lập và tái lập môi trường | Hoàn thành mã nguồn |
-| Amazon EC2 / Scheduled Runs | Tự động thực thi dbt theo lịch | Kế hoạch tuần 3 |
-| Amazon CloudWatch | Giám sát và lưu trữ log | Kế hoạch tuần 3 |
+| dbt Docs | Tài liệu mô hình và Data Lineage Graph | Hoàn thành |
+| Shell Scripts | Hỗ trợ thiết lập, tái lập môi trường, triển khai docs và chạy định kỳ | Hoàn thành |
+| Amazon EC2 / Scheduled Runs | Tự động thực thi dbt theo lịch trên EC2 (`t3.micro`, `LabInstanceProfile`) | Hoàn thành |
+| Amazon CloudWatch | Giám sát và lưu trữ log (`/aws-dbt/scheduled-runs`) | Hoàn thành |
+| AWS CloudFormation (IaC) | Khởi tạo hạ tầng tự động trong giới hạn Learner Lab (`infra/iac/template.yaml`) | Hoàn thành |
+| GitHub Actions CI | Tự động kiểm tra `dbt parse` và cú pháp shell script (`.github/workflows/dbt_ci.yml`) | Hoàn thành |
 | S3 Docs Hosting | Lưu trữ tài liệu dbt tĩnh (`--static`) và truy cập qua Presigned URL | Hoàn thành |
 
 ## Tiến độ thực hiện
@@ -499,13 +510,15 @@ Chi tiết tại [AI Usage Documentation](docs/ai-usage.md).
 | Sơ đồ kiến trúc | [Architecture](architecture/) |
 | Mã nguồn dbt | [dbt Documentation](dbt/README.md) |
 | Hướng dẫn triển khai | [Infrastructure](infra/README.md) |
+| Hướng dẫn IaC (Week 3) | [IaC Documentation](infra/iac/README.md) |
+| Rà soát bảo mật (Week 3) | [Security Review](docs/security_review.md) |
 | Hình ảnh minh chứng | [Evidence](evidence/) |
 | Nhật ký thực hành | [Weekly Worklog](docs/worklog.md) |
 | Khai báo sử dụng AI | [AI Usage](docs/ai-usage.md) |
 | Checklist nộp bài | [Submission Checklist](docs/submission.md) |
 | Báo cáo đồ án | [Reports](report/) |
 | Quản lý chi phí | [Cost Management](cost/) |
-| Kịch bản demo | [Demo](demo/) |
+| Kịch bản demo | *Kế hoạch tuần 4* |
 
 ---
 

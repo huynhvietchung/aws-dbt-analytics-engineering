@@ -35,9 +35,7 @@
 | mart_product_performance | 32.216 | Phân tích hiệu suất sản phẩm |
 | mart_customer_summary | 93.358 | Tổng hợp hành vi mua hàng của khách hàng |
 
-Các bảng được kiểm chứng trên Amazon Athena trong schema `olist_analytics`.
-
-Lưu ý: Số lượng tests được ghi nhận theo lần thực thi dbt build có minh chứng. Cần chạy lại trên phiên bản main mới nhất để xác nhận số lượng tests hiện tại.
+Các bảng được kiểm chứng trên Amazon Athena trong schema `olist_analytics`. (Số lượng tests trên phiên bản `main` đã được chạy lại và chốt ở Tuần 3 với kết quả `PASS=37`: 9 models, 28 data tests.)
 
 ## 3. Phân công công việc (Weekly Worklog)
 
@@ -95,7 +93,7 @@ Chi tiết tại [Infrastructure Documentation](../infra/README.md).
 - Kiểm tra sự tương thích giữa các bảng nguồn trong Glue Data Catalog và khai báo Sources của dbt.
 - Xử lý lỗi trong quá trình merge Pull Request và đồng bộ mã nguồn GitHub.
 - Chuyển nội dung Scheduled Runs, EC2 và CloudWatch sang kế hoạch triển khai tuần 3.
-- Cần kiểm tra lại số lượng Data Quality Tests trên phiên bản main mới nhất.
+- Đã kiểm tra lại số lượng Data Quality Tests trên phiên bản `main` ở Tuần 3 (`PASS=37`: 9 models, 28 tests).
 
 ## 5. Kế hoạch triển khai tuần 3
 
@@ -136,22 +134,22 @@ Chi tiết tại [Khai báo sử dụng AI](ai-usage.md).
 |---|---:|---:|---:|---|
 | Week 1 | 8,5 giờ | 8,5 giờ | 17 giờ | Hoàn thành |
 | Week 2 | 8,5 giờ | 8,5 giờ | 17 giờ | Hoàn thành chức năng cốt lõi |
-| Week 3 | — | — | — | Hoàn thành |
+| Week 3 | 8,5 giờ | 8,5 giờ | 17 giờ | Hoàn thành |
 | Week 4 | — | — | — | Chưa thực hiện |
-| **Tổng cộng tạm tính** | **17 giờ** | **17 giờ** | **34 giờ** | |
+| **Tổng cộng tạm tính** | **25,5 giờ** | **25,5 giờ** | **51 giờ** | |
 
 ## Week 3 – Integration, Security & Automation
 
-| Thành viên | Công việc thực hiện | Sản phẩm / Minh chứng |
-|---|---|---|
-| Nguyễn Bảo Huy (24110020) | - Kiểm tra tái lập hệ thống từ `main` và chốt `dbt build` (9 models, 28 tests).<br>- Viết script `infra/deploy_docs.sh`, triển khai dbt Docs (`--static`) lên S3 Docs Bucket và tạo Presigned URL.<br>- Rà soát bảo mật S3, IAM (`LabRole`), GitHub repo, Glue và cấu hình Athena Workgroup `primary`.<br>- Cập nhật sơ đồ kiến trúc Draw.io, `README.md`, `docs/security_review.md` và `docs/worklog.md`. | `infra/deploy_docs.sh`, `docs/security_review.md`, `evidence/week3/24110020/` |
-| Huỳnh Viết Chung (24110009) | - Kiểm tra tái lập hệ thống từ `main` trên tài khoản cá nhân.<br>- Triển khai EC2 (`t3.micro`, `LabInstanceProfile`) + Cron chạy định kỳ `dbt build`.<br>- Tích hợp CloudWatch Logs (`/aws-dbt/scheduled-runs`) và thiết lập CI (`.github/workflows/dbt_ci.yml`).<br>- Triển khai thử nghiệm IaC (CloudFormation) trong giới hạn Learner Lab. | `infra/scheduled_dbt_run.sh`, `infra/iac/`, `.github/workflows/dbt_ci.yml`, `evidence/week3/24110009/` |
+| Thành viên (MSSV) | Công việc thực hiện | Tổng giờ | Sản phẩm / Minh chứng |
+|---|---|---:|---|
+| Nguyễn Bảo Huy (24110020) | - **1,5 giờ** – Kiểm tra tái lập hệ thống từ `main` và chốt `dbt build` (9 models, 28 tests, `PASS=37`).<br>- **2,5 giờ** – Viết script `infra/deploy_docs.sh`, triển khai dbt Docs (`--static`) lên S3 Docs Bucket và tạo Presigned URL (24h).<br>- **2,5 giờ** – Rà soát bảo mật S3 (Block Public Access, SSE-S3/AES256), IAM (`LabRole`), GitHub repo, Glue và cấu hình Athena Workgroup `primary`.<br>- **2 giờ** – Cập nhật sơ đồ kiến trúc Draw.io, `README.md`, `docs/security_review.md`, `docs/worklog.md` và mở PR #5. | **8,5 giờ** | `infra/deploy_docs.sh`, `docs/security_review.md`, [Minh chứng 24110020](../evidence/week3/24110020/), [PR #5](https://github.com/huynhvietchung/aws-dbt-analytics-engineering/pull/5) |
+| Huỳnh Viết Chung (24110009) | - **1,5 giờ** – Kiểm tra tái lập hệ thống từ `main` trên tài khoản cá nhân (`0158-0352-7569`).<br>- **2,5 giờ** – Viết `infra/scheduled_dbt_run.sh`, triển khai EC2 (`t3.micro`, `LabInstanceProfile`) + Cron chạy định kỳ `dbt build` (`PASS=37`).<br>- **2 giờ** – Tích hợp CloudWatch Logs (`/aws-dbt/scheduled-runs`, retention 7 ngày) và thiết lập GitHub Actions CI (`.github/workflows/dbt_ci.yml`).<br>- **2,5 giờ** – Viết và triển khai CloudFormation template (`infra/iac/template.yaml`, `aws-dbt-week3-automation`), cập nhật `infra/iac/README.md` và mở PR #6. | **8,5 giờ** | `infra/scheduled_dbt_run.sh`, `infra/iac/`, `.github/workflows/dbt_ci.yml`, [Minh chứng 24110009](../evidence/week3/24110009/), [PR #6](https://github.com/huynhvietchung/aws-dbt-analytics-engineering/pull/6) |
 
 ## Nhật ký các tuần tiếp theo
 
 | Tuần | Thành viên | Ngày | Công việc thực hiện | Giờ | Dịch vụ / tài nguyên | File minh chứng / commit | Vấn đề và cách xử lý |
 |---|---|---|---|---:|---|---|---|
-| 3 | Huy | | | | | | |
-| 3 | Chung | | | | | | |
+| 3 | Huy | 23/12/2026 | Tái lập `dbt build` (`PASS=37`), triển khai S3 Static Docs (`deploy_docs.sh`), rà soát bảo mật S3/IAM/Glue/Athena, cập nhật sơ đồ và tài liệu | 8,5 | CloudShell, S3, IAM, Glue, Athena, GitHub | [PR #5](https://github.com/huynhvietchung/aws-dbt-analytics-engineering/pull/5), [evidence/week3/24110020/](../evidence/week3/24110020/), `docs/security_review.md` | Không mở public S3 Docs Bucket; sử dụng `dbt docs generate --static` + Presigned URL 24h và cấu hình cố định `OutputLocation` cho Athena Workgroup `primary`. |
+| 3 | Chung | 24/12/2026 | Xây dựng `scheduled_dbt_run.sh`, CloudFormation `template.yaml` (`aws-dbt-week3-automation`), EC2 `t3.micro` + Cron + CloudWatch Logs (`/aws-dbt/scheduled-runs`) và GitHub Actions CI | 8,5 | EC2, CloudWatch, CloudFormation, SSM, GitHub Actions | [PR #6](https://github.com/huynhvietchung/aws-dbt-analytics-engineering/pull/6), `infra/iac/README.md`, [evidence/week3/24110009/](../evidence/week3/24110009/) | Learner Lab chặn tạo IAM Role mới nên template tái sử dụng `LabInstanceProfile` và cấu hình Security Group chỉ mở outbound (không mở inbound SSH), quản lý qua SSM. |
 | 4 | Huy | | | | | | |
 | 4 | Chung | | | | | | |

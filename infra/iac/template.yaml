@@ -39,6 +39,10 @@ Resources:
       Tags:
         - Key: Name
           Value: aws-dbt-scheduled-worker
+        - Key: Project
+          Value: Analytics-Engineering-dbt
+        - Key: Owner
+          Value: 24110009-24110020
   DbtWorker:
     Type: AWS::EC2::Instance
     Properties:
@@ -63,7 +67,9 @@ Resources:
         - Key: Name
           Value: aws-dbt-scheduled-worker
         - Key: Project
-          Value: aws-dbt-analytics-engineering
+          Value: Analytics-Engineering-dbt
+        - Key: Owner
+          Value: 24110009-24110020
       UserData:
         Fn::Base64: !Sub |
           #!/bin/bash
