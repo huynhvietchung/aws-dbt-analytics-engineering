@@ -495,7 +495,10 @@ Chi tiết giờ công và nhật ký thực hành tại [Weekly Worklog](docs/w
   - [Rà soát bảo mật S3 (Block Public Access & AES256)](evidence/week3/24110020/04_security_s3.png)
   - [Rà soát IAM (`LabRole`) & quét secret GitHub repo](evidence/week3/24110020/05_security_iam_repo.png)
   - [Rà soát Glue Crawler & Athena Workgroup `primary`](evidence/week3/24110020/06_security_glue_athena.png)
-- [Minh chứng Huỳnh Viết Chung – 24110009](evidence/week3/24110009/)
+- [Minh chứng Huỳnh Viết Chung – 24110009](evidence/week3/24110009/):
+  - [Cấu hình Cron Scheduler & biến môi trường SSM trên EC2](evidence/week3/24110009/01-cron-schedule-and-ssm.jpg)
+  - [CloudFormation `CREATE_COMPLETE`, EC2 `t3.micro` & CloudWatch Logs (`PASS=37`)](evidence/week3/24110009/02-aws-ec2-cloudwatch-pass37.jpg)
+  - [Kết quả chạy `dbt build` baseline trên CloudShell (`PASS=20`)](evidence/week3/24110009/03-dbt-local-baseline-pass20.jpg)
 
 ## Hướng dẫn tái lập tuần 3
 
