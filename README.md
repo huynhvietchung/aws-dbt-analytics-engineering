@@ -423,22 +423,125 @@ LIMIT 10;
 
 ## Week 3 – Integration, Security & Automation
 
-### Kế hoạch & Kết quả thực hiện
+### Nội dung thực hiện
 
-- Tích hợp và kiểm thử tái lập toàn bộ dbt Pipeline từ `main` (`PASS=37`: 9 models, 28 data tests).
-- Kiểm tra khả năng tái lập hệ thống trên hai tài khoản Learner Lab.
-- Triển khai Scheduled Runs cho dbt trên Amazon EC2 (`t3.micro`, `LabInstanceProfile`) với cron.
-- Tích hợp Amazon CloudWatch Logs (`/aws-dbt/scheduled-runs`) để giám sát và lưu trữ log.
-- Triển khai dbt Docs tĩnh (`--static`) lên Amazon S3 Docs Bucket qua `infra/deploy_docs.sh` và chia sẻ bằng Presigned URL (24h).
-- Rà soát bảo mật S3 (Block Public Access, SSE-S3/AES256), IAM (`LabRole` / `LabInstanceProfile`), GitHub repo, Glue và Athena Workgroup `primary`.
-- Hoàn thiện Infrastructure Scripts và IaC trong giới hạn Learner Lab.
-- Cập nhật sơ đồ kiến trúc, tài liệu và hình ảnh minh chứng.
+- Kiểm tra tái lập toàn bộ dbt Pipeline từ nhánh `main` trên hai tài khoản AWS Academy Learner Lab cá nhân và chốt số lượng tests chính thức (`PASS=37`: 9 models, 28 data tests).
+- Xây dựng script `infra/deploy_docs.sh`, đóng gói tài liệu dbt tĩnh (`dbt docs generate --static`), tải `index.html` lên Amazon S3 Docs Bucket và cấp quyền truy cập tạm thời qua Presigned URL (24 giờ).
+- Rà soát bảo mật toàn hệ thống: S3 (Block Public Access, SSE-S3/AES256), IAM (`LabRole` / `LabInstanceProfile`), quét secret trong GitHub repository, AWS Glue Crawler `olist-raw-crawler` và cố định `OutputLocation` trên Athena Workgroup `primary`.
+- Xây dựng script `infra/scheduled_dbt_run.sh` và CloudFormation template `infra/iac/template.yaml` triển khai Amazon EC2 (`t3.micro`, `LabInstanceProfile`, Security Group chỉ mở egress, không mở inbound SSH), lập lịch chạy định kỳ bằng Cron (`0 2 * * *` UTC) và đẩy log thực thi lên Amazon CloudWatch Logs (`/aws-dbt/scheduled-runs`, retention 7 ngày).
+- Thiết lập GitHub Actions CI (`.github/workflows/dbt_ci.yml`) tự động chạy `dbt parse` (không dùng AWS Credentials) và kiểm tra cú pháp shell scripts (`bash -n infra/*.sh`) cho mọi Push/Pull Request.
+- Cập nhật sơ đồ kiến trúc hệ thống (`architecture/AWS_architecture_diagram.drawio`, `architecture/01_architecture_diagram.png`), `docs/security_review.md`, `docs/worklog.md`, `cost/README.md` và `docs/ai-usage.md`.
 
-### Tài liệu & Minh chứng tuần 3
+### Kết quả tái lập & triển khai
+
+| Hạng mục | Chi tiết triển khai | Trạng thái |
+|---|---|---|
+| Tái lập `dbt build` trên `main` | 6 SQL Views + 3 SQL Tables + 28 Data Tests → `PASS=37, WARN=0, ERROR=0` (`45.49s` trên CloudShell `24110020`; xác nhận `PASS=37` trên EC2 `24110009`) | Hoàn thành |
+| S3 Static dbt Docs | `dbt docs generate --static` → `s3://dbt-athena-docs-24110020-24110009/index.html` (`2.5 MB`) + Presigned URL 24h | Hoàn thành |
+| CloudFormation IaC | Stack `aws-dbt-week3-automation` (`CREATE_COMPLETE`) trên tài khoản `0158-0352-7569`, gắn tags `Project`/`Owner` | Hoàn thành |
+| EC2 + Cron Scheduler | `i-049ed81c080da0f7e` (`t3.micro`, Amazon Linux 2023, `LabInstanceProfile`, quản lý qua SSM, cron hàng ngày `02:00 UTC`) | Hoàn thành |
+| CloudWatch Logs | Log group `/aws-dbt/scheduled-runs` (retention 7 ngày), xác nhận log chạy định kỳ thành công từ EC2 | Hoàn thành |
+| GitHub Actions CI | Workflow `dbt CI` tự động kiểm tra `dbt parse` và `bash -n infra/*.sh` trên `main` và Pull Request | Hoàn thành |
+
+### Rà soát bảo mật (Security Review)
+
+| Hạng mục | Kết quả kiểm tra | Trạng thái |
+|---|---|---|
+| Amazon S3 | Cả 4 buckets (`raw`, `results`, `marts`, `docs`) bật Block Public Access (`On`) và mã hóa mặc định SSE-S3 (`AES256`); xem dbt Docs bằng Presigned URL 24h | Đạt |
+| AWS IAM | Không tạo mới IAM User/Role; tái sử dụng `LabRole` (Glue), `LabInstanceProfile` (EC2) và `voclabs` (CloudShell) | Đạt |
+| GitHub Repository | Quét `git grep -i "aws_secret_access_key"` sạch; không lưu credentials, token hay `profiles.yml` cá nhân | Đạt |
+| AWS Glue & Athena | Crawler `olist-raw-crawler` dùng `LabRole` (`READY`); Athena Workgroup `primary` cố định `OutputLocation` về bucket `results` | Đạt |
+| EC2 Security Group | Chỉ cho phép outbound traffic (egress-only), đóng hoàn toàn inbound SSH; quản trị qua AWS Systems Manager (SSM) | Đạt |
+
+Chi tiết đầy đủ tại [Security Review](docs/security_review.md).
+
+### Scripts, IaC & CI bổ sung tuần 3
+
+| File | Chức năng |
+|---|---|
+| `infra/deploy_docs.sh` | Build `dbt docs --static`, tải `index.html` lên S3 Docs Bucket và tạo Presigned URL 24h |
+| `infra/scheduled_dbt_run.sh` | Kiểm tra profile, chạy `dbt debug`/`dbt build` và đẩy trạng thái log lên CloudWatch Logs |
+| `infra/iac/template.yaml` | CloudFormation template khởi tạo Log Group, egress-only Security Group và EC2 `t3.micro` + Cron + CloudWatch Agent |
+| `infra/iac/README.md` | Hướng dẫn deploy, kiểm chứng kết quả và cleanup stack CloudFormation trong giới hạn Learner Lab |
+| `.github/workflows/dbt_ci.yml` | GitHub Actions CI kiểm tra `dbt parse` không cần credentials và kiểm tra cú pháp `infra/*.sh` |
+
+Chi tiết triển khai IaC tại [IaC Documentation](infra/iac/README.md).
+
+### Quản lý mã nguồn
+
+- Phát triển song song trên 2 nhánh tính năng và hợp nhất qua Pull Request:
+  - Pull Request #5 (`feat/week3-docs-security`): Triển khai S3 Docs, rà soát bảo mật, cập nhật sơ đồ kiến trúc và tài liệu.
+  - Pull Request #6 (`feat/week3-automation-iac`): Scheduled runner, CloudFormation IaC (`template.yaml`), hướng dẫn triển khai và GitHub Actions CI.
+- Merge thành công PR #5 và PR #6 vào nhánh `main`.
+- Kích hoạt kiểm tra tự động bằng GitHub Actions CI (`.github/workflows/dbt_ci.yml`).
+
+### Phân công công việc tuần 3
+
+| Thành viên | Công việc |
+|---|---|
+| Nguyễn Bảo Huy (24110020) | Kiểm tra tái lập `dbt build` (`PASS=37`), viết `infra/deploy_docs.sh`, triển khai dbt Docs tĩnh lên S3 + Presigned URL, rà soát bảo mật S3/IAM/Repo/Glue/Athena, cập nhật sơ đồ Draw.io, `README.md`, `docs/security_review.md` và `docs/worklog.md` |
+| Huỳnh Viết Chung (24110009) | Kiểm tra tái lập từ `main`, viết `infra/scheduled_dbt_run.sh`, triển khai EC2 (`t3.micro`, `LabInstanceProfile`) + Cron + CloudWatch Logs (`/aws-dbt/scheduled-runs`), xây dựng CloudFormation IaC (`infra/iac/`) và thiết lập GitHub Actions CI |
+
+Chi tiết giờ công và nhật ký thực hành tại [Weekly Worklog](docs/worklog.md).
+
+### Minh chứng tuần 3
 
 - [Security Review](docs/security_review.md)
-- [Minh chứng 24110020](evidence/week3/24110020/)
-- [Minh chứng 24110009](evidence/week3/24110009/)
+- [IaC Deployment Notes](infra/iac/README.md)
+- [Minh chứng Nguyễn Bảo Huy – 24110020](evidence/week3/24110020/):
+  - [Tái lập dbt build (`PASS=37`)](evidence/week3/24110020/01_repro_dbt_build.png)
+  - [S3 Docs Bucket (`index.html`)](evidence/week3/24110020/02_s3_docs_bucket.png)
+  - [Giao diện dbt Docs & Lineage mở từ S3](evidence/week3/24110020/03_s3_dbt_docs_ui.png)
+  - [Rà soát bảo mật S3 (Block Public Access & AES256)](evidence/week3/24110020/04_security_s3.png)
+  - [Rà soát IAM (`LabRole`) & quét secret GitHub repo](evidence/week3/24110020/05_security_iam_repo.png)
+  - [Rà soát Glue Crawler & Athena Workgroup `primary`](evidence/week3/24110020/06_security_glue_athena.png)
+- [Minh chứng Huỳnh Viết Chung – 24110009](evidence/week3/24110009/)
+
+## Hướng dẫn tái lập tuần 3
+
+### 1. Tái lập `dbt build` từ nhánh `main`
+
+```bash
+git pull origin main
+bash infra/setup_environment.sh
+source "$HOME/dbt-venv/bin/activate"
+bash infra/check_aws.sh
+bash infra/run_dbt.sh
+```
+
+Xác nhận kết quả tổng kết đạt `PASS=37, WARN=0, ERROR=0`.
+
+### 2. Triển khai dbt Docs tĩnh lên Amazon S3
+
+```bash
+bash infra/deploy_docs.sh <ten-s3-docs-bucket-cua-ban> us-east-1
+```
+
+Mở Presigned URL (có hiệu lực 24 giờ) được in ra ở terminal trên trình duyệt để kiểm tra tài liệu mô hình và Data Lineage Graph mà không cần mở public bucket.
+
+### 3. Triển khai Scheduled Runs (EC2 + Cron + CloudWatch) bằng CloudFormation
+
+Chọn Default VPC và một Public Subnet tại `us-east-1`, sau đó chạy:
+
+```bash
+aws cloudformation deploy \
+  --template-file infra/iac/template.yaml \
+  --stack-name aws-dbt-week3-automation \
+  --capabilities CAPABILITY_IAM \
+  --parameter-overrides VpcId=<vpc-id> SubnetId=<subnet-id>
+```
+
+Sau khi stack đạt `CREATE_COMPLETE`, kiểm tra log thực thi tại CloudWatch Log Group `/aws-dbt/scheduled-runs`.
+
+### 4. Rà soát bảo mật & dọn dẹp stack IaC
+
+Kiểm tra nhanh không lộ secret trong repo và xóa stack sau khi hoàn tất phiên thực hành để bảo toàn ngân sách Learner Lab:
+
+```bash
+git grep -i "aws_secret_access_key" || echo "Clean: No secrets found"
+aws cloudformation delete-stack --stack-name aws-dbt-week3-automation --region us-east-1
+aws cloudformation wait stack-delete-complete --stack-name aws-dbt-week3-automation --region us-east-1
+```
 
 ## Week 4 – Final Testing, Cost & Demo
 
