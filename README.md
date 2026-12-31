@@ -86,14 +86,21 @@ aws-dbt-analytics-engineering/
 │   │   ├── 24110009/
 │   │   └── 24110020/
 │   └── week4/
+│       ├── 24110009/
+│       └── 24110020/
 ├── cost/
 │   ├── README.md
 │   ├── week1_budget_24110009.png
 │   ├── week1_budget_24110020.png
 │   ├── week2_budget_24110009.png
-│   └── week2_budget_24110020.png
+│   ├── week2_budget_24110020.png
+│   ├── week3_budget_24110009.png
+│   ├── week3_budget_24110020.png
+│   ├── week4_budget_24110009.jpg
+│   └── week4_budget_24110020.png
 ├── report/
-│   └── BaoCaoweek1.docx
+│   ├── BaoCaoweek1.docx
+│   └── BaoCaoweek3.md
 └── docs/
     ├── worklog.md
     ├── ai-usage.md
@@ -161,7 +168,7 @@ Olist E-Commerce Dataset (CSV)
 | Week 1 | Thiết kế kiến trúc, thiết lập AWS, S3, Glue, Athena và Resource Tags | Hoàn thành |
 | Week 2 | Xây dựng dbt Models, Data Quality Tests, Data Lineage và Infrastructure Scripts | Hoàn thành phần chức năng cốt lõi |
 | Week 3 | Tích hợp, bảo mật, tự động hóa và giám sát hệ thống | Hoàn thành |
-| Week 4 | Kiểm thử tổng thể, phân tích chi phí, cleanup, báo cáo và demo | Chưa thực hiện |
+| Week 4 | Kiểm thử tổng thể, đánh giá hiệu năng Athena, phân tích chi phí, cleanup và chuẩn bị demo | Hoàn thành |
 
 ## Week 1 – Architecture & AWS Foundation
 
@@ -548,14 +555,49 @@ aws cloudformation wait stack-delete-complete --stack-name aws-dbt-week3-automat
 
 ## Week 4 – Final Testing, Cost & Demo
 
-### Kế hoạch thực hiện
+### Nội dung thực hiện
 
-- Kiểm thử toàn bộ hệ thống.
-- Đánh giá chất lượng dữ liệu và khả năng tái lập.
-- Tổng hợp chi phí AWS của từng thành viên.
-- Dọn dẹp tài nguyên và lưu minh chứng cleanup.
-- Hoàn thiện báo cáo cuối kỳ.
-- Chuẩn bị kịch bản và video demo không quá 10 phút.
+- Kiểm thử tổng thể pipeline `dbt build` trên cả hai môi trường: **AWS CloudShell** (`24110020`) và **Amazon EC2** (`24110009`), cùng xác nhận **`PASS=37, WARN=0, ERROR=0`** (9 models, 28 data quality tests).
+- Đo thời gian thực thi (`TotalExecutionTimeInMillis`) và dung lượng quét (`DataScannedInBytes`) của Amazon Athena trên 3 bảng Marts (`mart_daily_revenue`, `mart_product_performance`, `mart_customer_summary`).
+- Tổng hợp báo cáo chi phí 4 tuần cho cả hai tài khoản Learner Lab (`0158-0352-7569` và `5489-4987-0838`) trong [cost/README.md](cost/README.md).
+- Thực hiện cleanup tài nguyên kèm bằng chứng trước/sau: dừng EC2 `i-049ed81c080da0f7e` (`24110009`), xóa sạch Glue Crawler `olist-raw-crawler`, 2 Glue Databases và 4 S3 Buckets (`24110020`), bấm **End Lab**.
+- Tổng hợp Worklog đủ 4 tuần (`34 giờ/thành viên`) tại [docs/worklog.md](docs/worklog.md) và cập nhật [docs/ai-usage.md](docs/ai-usage.md) có xác nhận của hai thành viên.
+
+### Kết quả kiểm thử tổng thể & hiệu năng Athena
+
+- **CloudShell (`24110020` – `5489-4987-0838`):** `PASS=37, WARN=0, ERROR=0` trong **`50.22 giây`**.
+- **EC2 `i-049ed81c080da0f7e` (`24110009` – `0158-0352-7569`):** `PASS=37, WARN=0, ERROR=0` trong **`50.94 giây`**.
+
+| Truy vấn | Bảng Marts (`olist_analytics`) | Dung lượng quét (`24110020`) | Thời gian 3 lần chạy (ms) | Trung bình (ms) |
+|---|---|---:|---|---:|
+| **Q1** – Doanh thu theo ngày (`TOP 10`) | `mart_daily_revenue` (612 dòng) | `4.98 KB` (`5,098 B`) | `588`, `555`, `496` | **546.3 ms** |
+| **Q2** – Hiệu suất sản phẩm (`TOP 10`) | `mart_product_performance` (32.216 dòng) | `748.84 KB` (`766,815 B`) | `688`, `1080`, `600` | **789.3 ms** |
+| **Q3** – Phân khúc khách hàng (`GROUP BY`) | `mart_customer_summary` (93.358 dòng) | `269.51 KB` (`275,979 B`) | `705`, `759`, `907` | **790.3 ms** |
+
+*(Tài khoản `24110009` đo từ EC2 cũng ghi nhận mức tương đương: `Q1: 2.50 KB / 553.7 ms`, `Q2: 112.48 KB / 714.7 ms`, `Q3: 269.61 KB / 674.0 ms`, 100% `SUCCEEDED`.)*
+
+### Chi phí cuối kỳ & Cleanup
+
+| Tài khoản | Ngân sách đã dùng (4 tuần) | Trạng thái Cleanup |
+|---|---|---|
+| Huỳnh Viết Chung (`24110009` – `0158-0352-7569`) | `$0.30 / $50.00` *(Lab Budget)* | Đã Stop EC2 `i-049ed81c080da0f7e` & kiểm kê tài nguyên còn lại |
+| Nguyễn Bảo Huy (`24110020` – `5489-4987-0838`) | `$0.06` *(Console)* / `$0.10 / $50.00` *(Lab Budget)* | Đã xóa sạch Glue Crawler, 2 Glue DBs & 4 S3 Buckets (`Clean: 0 project buckets`) |
+
+Chi tiết bảng theo dõi chi phí 4 tuần và ảnh chụp tại [Cost Management](cost/README.md).
+
+### Minh chứng tuần 4
+
+- [Minh chứng Nguyễn Bảo Huy – 24110020](evidence/week4/24110020/):
+  - [Kết quả `dbt build` trên CloudShell (`PASS=37`, `50.22s`)](evidence/week4/24110020/01_cloudshell_dbt_build.png)
+  - [Đo thời gian chạy & dung lượng quét Athena (Q1–Q3)](evidence/week4/24110020/02_athena_query_metrics.png)
+  - [Chi phí AWS Console Home (`$0.06`)](evidence/week4/24110020/03_cost_24110020.png)
+  - [Ngân sách Vocareum Learner Lab (`$0.10 / $50`)](evidence/week4/24110020/04_lab_budget_24110020.png)
+  - [Trạng thái tài nguyên trước Cleanup](evidence/week4/24110020/05_before_cleanup_24110020.png)
+  - [Xác nhận sạch tài nguyên S3/Glue sau Cleanup](evidence/week4/24110020/06_after_cleanup_24110020.png)
+- [Minh chứng Huỳnh Viết Chung – 24110009](evidence/week4/24110009/):
+  - [EC2 Running](evidence/week4/24110009/01-ec2-running.jpg) · [CloudShell `dbt build`](evidence/week4/24110009/02-cloudshell-dbt-build.jpg) · [EC2 `dbt build` (`PASS=37`)](evidence/week4/24110009/03-ec2-dbt-build.jpg)
+  - [Athena Query Metrics](evidence/week4/24110009/04-athena-metrics.jpg) · [Cost Explorer](evidence/week4/24110009/07-cost-explorer-estimated.jpg) · [Lab Budget (`$0.30 / $50`)](evidence/week4/24110009/12-lab-budget.jpg)
+  - [EC2 Stopped](evidence/week4/24110009/10-ec2-stopped.jpg) · [Tài nguyên còn lại](evidence/week4/24110009/11-remaining-resources.jpg)
 
 ## Quản lý tài nguyên và bảo mật
 

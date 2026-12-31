@@ -8,7 +8,8 @@ Thư mục lưu trữ minh chứng kiểm soát ngân sách, phân tích chi ph�
 | :--- | :--- | :--- | :--- | :--- |
 | **Tuần 1** | `$0.00 / $50.00` | `$0.00 / $50.00` | S3, AWS Glue Crawler, Athena | Đã kiểm tra crawler/query hoàn tất và thực hiện **End Lab** |
 | **Tuần 2** | `$0.02 / $50.00` | `$0.05 / $50.00` | CloudShell, S3, Glue, Athena, dbt | Kiểm tra truy vấn/crawler hoàn tất và thực hiện **End Lab** |
-| **Tuần 3** | *Đang cập nhật* | *Đang cập nhật* | EC2 (`t3.micro`), CloudWatch Logs, CloudFormation, S3, Glue, Athena, dbt | Xóa stack `aws-dbt-week3-automation` / Stop EC2 sau phiên làm việc và **End Lab** |
+| **Tuần 3** | `$0.06 / $50.00` | `$0.06 / $50.00` | EC2 (`t3.micro`), CloudWatch Logs, CloudFormation, S3, Glue, Athena, dbt | Kiểm tra stack `aws-dbt-week3-automation` / Stop EC2 và thực hiện **End Lab** |
+| **Tuần 4** | `$0.30 / $50.00` *(Lab Budget)* | `$0.06` *(Console)* / `$0.10 / $50.00` *(Lab Budget)* | EC2, CloudShell, S3, Glue, Athena, dbt, Cost Explorer | **24110009:** Stop EC2 `i-049ed81c080da0f7e` & kiểm tra tài nguyên còn lại.<br>**24110020:** Xóa sạch Glue Crawler `olist-raw-crawler`, 2 Glue DBs & 4 S3 Buckets, bấm **End Lab**. |
 
 ## 2. Các biện pháp tối ưu chi phí áp dụng
 - **Query Engine:** Chọn **Amazon Athena** (serverless, trả phí theo dung lượng dữ liệu quét ~$5/TB) thay vì Amazon Redshift để tránh phát sinh chi phí duy trì cluster theo giờ.
@@ -31,6 +32,22 @@ Thư mục lưu trữ minh chứng kiểm soát ngân sách, phân tích chi ph�
 ### Thành viên 2: Nguyễn Bảo Huy (`24110020`)
 ![Ngân sách Tuần 2 - 24110020](./week2_budget_24110020.png)
 
-## 5. Kế hoạch lưu trữ cuối kỳ
-- `final_cost_analysis.md` & ảnh chụp **Lab Budget** cuối kỳ.
-- `cleanup_<MSSV>.png`: Ảnh chụp xác nhận đã dừng/xóa tài nguyên (EC2, EBS, Glue Crawler/Database, S3 buckets) khi kết thúc đồ án.
+## 5. Minh chứng ngân sách Tuần 3
+
+### Thành viên 1: Huỳnh Viết Chung (`24110009`)
+![Ngân sách Tuần 3 - 24110009](./week3_budget_24110009.png)
+
+### Thành viên 2: Nguyễn Bảo Huy (`24110020`)
+![Ngân sách Tuần 3 - 24110020](./week3_budget_24110020.png)
+
+## 6. Minh chứng ngân sách & Cleanup Tuần 4
+
+### Thành viên 1: Huỳnh Viết Chung (`24110009`)
+- Ngân sách Learner Lab (`$0.30 / $50.00`):
+![Ngân sách Tuần 4 - 24110009](./week4_budget_24110009.jpg)
+- Chi tiết Cost Explorer & Cleanup EC2: [Cost Explorer](../evidence/week4/24110009/07-cost-explorer-estimated.jpg) · [EC2 Stopped](../evidence/week4/24110009/10-ec2-stopped.jpg) · [Tài nguyên còn lại](../evidence/week4/24110009/11-remaining-resources.jpg)
+
+### Thành viên 2: Nguyễn Bảo Huy (`24110020`)
+- Chi phí AWS Console (`$0.06`, Learner Lab `$0.10 / $50.00`):
+![Ngân sách Tuần 4 - 24110020](./week4_budget_24110020.png)
+- Chi tiết Lab Budget & Cleanup S3/Glue/Athena: [Lab Budget](../evidence/week4/24110020/04_lab_budget_24110020.png) · [Trước Cleanup](../evidence/week4/24110020/05_before_cleanup_24110020.png) · [Sau Cleanup](../evidence/week4/24110020/06_after_cleanup_24110020.png)
