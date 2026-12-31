@@ -135,8 +135,8 @@ Chi tiết tại [Khai báo sử dụng AI](ai-usage.md).
 | Week 1 | 8,5 giờ | 8,5 giờ | 17 giờ | Hoàn thành |
 | Week 2 | 8,5 giờ | 8,5 giờ | 17 giờ | Hoàn thành chức năng cốt lõi |
 | Week 3 | 8,5 giờ | 8,5 giờ | 17 giờ | Hoàn thành |
-| Week 4 | — | — | — | Chưa thực hiện |
-| **Tổng cộng tạm tính** | **25,5 giờ** | **25,5 giờ** | **51 giờ** | |
+| Week 4 | 8,5 giờ | 8,5 giờ | 17 giờ | Hoàn thành |
+| **Tổng cộng 4 tuần** | **34 giờ** | **34 giờ** | **68 giờ** | **Đạt yêu cầu (≥ 32 giờ/người)** |
 
 ## Week 3 – Integration, Security & Automation
 
@@ -145,11 +145,23 @@ Chi tiết tại [Khai báo sử dụng AI](ai-usage.md).
 | Nguyễn Bảo Huy (24110020) | - **1,5 giờ** – Kiểm tra tái lập hệ thống từ `main` và chốt `dbt build` (9 models, 28 tests, `PASS=37`).<br>- **2,5 giờ** – Viết script `infra/deploy_docs.sh`, triển khai dbt Docs (`--static`) lên S3 Docs Bucket và tạo Presigned URL (24h).<br>- **2,5 giờ** – Rà soát bảo mật S3 (Block Public Access, SSE-S3/AES256), IAM (`LabRole`), GitHub repo, Glue và cấu hình Athena Workgroup `primary`.<br>- **2 giờ** – Cập nhật sơ đồ kiến trúc Draw.io, `README.md`, `docs/security_review.md`, `docs/worklog.md` và mở PR #5. | **8,5 giờ** | `infra/deploy_docs.sh`, `docs/security_review.md`, [Minh chứng 24110020](../evidence/week3/24110020/), [PR #5](https://github.com/huynhvietchung/aws-dbt-analytics-engineering/pull/5) |
 | Huỳnh Viết Chung (24110009) | - **1,5 giờ** – Kiểm tra tái lập hệ thống từ `main` trên tài khoản cá nhân (`0158-0352-7569`).<br>- **2,5 giờ** – Viết `infra/scheduled_dbt_run.sh`, triển khai EC2 (`t3.micro`, `LabInstanceProfile`) + Cron chạy định kỳ `dbt build` (`PASS=37`).<br>- **2 giờ** – Tích hợp CloudWatch Logs (`/aws-dbt/scheduled-runs`, retention 7 ngày) và thiết lập GitHub Actions CI (`.github/workflows/dbt_ci.yml`).<br>- **2,5 giờ** – Viết và triển khai CloudFormation template (`infra/iac/template.yaml`, `aws-dbt-week3-automation`), cập nhật `infra/iac/README.md` và mở PR #6. | **8,5 giờ** | `infra/scheduled_dbt_run.sh`, `infra/iac/`, `.github/workflows/dbt_ci.yml`, [Minh chứng 24110009](../evidence/week3/24110009/), [PR #6](https://github.com/huynhvietchung/aws-dbt-analytics-engineering/pull/6) |
 
-## Nhật ký các tuần tiếp theo
+## Week 4 – Final Testing, Cost Optimization, Cleanup & Demo
+
+| Thành viên (MSSV) | Công việc thực hiện | Tổng giờ | Sản phẩm / Minh chứng |
+|---|---|---:|---|
+| Nguyễn Bảo Huy (24110020) | - **2 giờ** – Chạy kiểm thử tổng thể `dbt build` trên CloudShell (`PASS=37`, `50.22s`) và đo thời gian chạy, dung lượng quét Athena cho 3 bảng Marts (`Q1: 4.98 KB / 546.3 ms`, `Q2: 748.84 KB / 789.3 ms`, `Q3: 269.51 KB / 790.3 ms`).<br>- **2 giờ** – Chụp chi phí tài khoản `5489-4987-0838` (`$0.06` / Lab Budget `$0.10`), cập nhật đầy đủ `cost/README.md` (Tuần 3–4).<br>- **2 giờ** – Quay video demo phần hệ thống AWS cá nhân, thực hiện cleanup S3 (4 buckets), Glue Crawler & 2 Glue Databases, chụp bằng chứng trước/sau cleanup.<br>- **2,5 giờ** – Tổng hợp Worklog 4 tuần (`docs/worklog.md`), cập nhật `docs/ai-usage.md`, `README.md` và tạo PR nhánh `feat/week4-huy-validation-docs`. | **8,5 giờ** | [Minh chứng 24110020](../evidence/week4/24110020/), [Cost Management](../cost/README.md), `docs/worklog.md`, `docs/ai-usage.md` |
+| Huỳnh Viết Chung (24110009) | - **2,5 giờ** – Chạy kiểm thử tổng thể `dbt build` trên CloudShell và EC2 `i-049ed81c080da0f7e` (`PASS=37`, `50.94s`), đo 3 truy vấn Athena từ EC2.<br>- **2 giờ** – Kiểm tra chi phí tài khoản `0158-0352-7569` qua Cost Explorer & Lab Budget (`$0.30 / $50.00`).<br>- **2 giờ** – Stop EC2 `i-049ed81c080da0f7e`, kiểm kê tài nguyên còn lại, thu thập 8 ảnh minh chứng Tuần 4 và mở PR #7.<br>- **2 giờ** – Phối hợp tổng hợp bảng chất lượng dữ liệu, rà soát sơ đồ kiến trúc, kịch bản demo và báo cáo cuối kỳ. | **8,5 giờ** | [Minh chứng 24110009](../evidence/week4/24110009/), [PR #7](https://github.com/huynhvietchung/aws-dbt-analytics-engineering/pull/7) |
+
+## Nhật ký chi tiết Tuần 3–4
 
 | Tuần | Thành viên | Ngày | Công việc thực hiện | Giờ | Dịch vụ / tài nguyên | File minh chứng / commit | Vấn đề và cách xử lý |
 |---|---|---|---|---:|---|---|---|
 | 3 | Huy | 23/12/2026 | Tái lập `dbt build` (`PASS=37`), triển khai S3 Static Docs (`deploy_docs.sh`), rà soát bảo mật S3/IAM/Glue/Athena, cập nhật sơ đồ và tài liệu | 8,5 | CloudShell, S3, IAM, Glue, Athena, GitHub | [PR #5](https://github.com/huynhvietchung/aws-dbt-analytics-engineering/pull/5), [evidence/week3/24110020/](../evidence/week3/24110020/), `docs/security_review.md` | Không mở public S3 Docs Bucket; sử dụng `dbt docs generate --static` + Presigned URL 24h và cấu hình cố định `OutputLocation` cho Athena Workgroup `primary`. |
 | 3 | Chung | 24/12/2026 | Xây dựng `scheduled_dbt_run.sh`, CloudFormation `template.yaml` (`aws-dbt-week3-automation`), EC2 `t3.micro` + Cron + CloudWatch Logs (`/aws-dbt/scheduled-runs`) và GitHub Actions CI | 8,5 | EC2, CloudWatch, CloudFormation, SSM, GitHub Actions | [PR #6](https://github.com/huynhvietchung/aws-dbt-analytics-engineering/pull/6), `infra/iac/README.md`, [evidence/week3/24110009/](../evidence/week3/24110009/) | Learner Lab chặn tạo IAM Role mới nên template tái sử dụng `LabInstanceProfile` và cấu hình Security Group chỉ mở outbound (không mở inbound SSH), quản lý qua SSM. |
-| 4 | Huy | | | | | | |
-| 4 | Chung | | | | | | |
+| 4 | Huy | 31/12/2026 | Kiểm thử tổng thể `dbt build` (`PASS=37`, `50.22s`), đo metrics Athena 3 bảng Marts, chụp chi phí (`$0.06` / `$0.10`), quay video demo, cleanup sạch S3/Glue/Athena và cập nhật toàn bộ tài liệu | 8,5 | CloudShell, Athena, S3, Glue, Cost/Budget, GitHub | [evidence/week4/24110020/](../evidence/week4/24110020/), [cost/README.md](../cost/README.md) | Xử lý lỗi dính dòng khi dán lệnh nhiều dòng vào CloudShell bằng cách gom lệnh 1 dòng; quay xong demo trước khi xóa sạch 4 S3 buckets, Glue crawler và 2 Glue DBs. |
+| 4 | Chung | 31/12/2026 | Kiểm thử tổng thể `dbt build` trên CloudShell & EC2 (`PASS=37`, `50.94s`), đo metrics Athena, chụp Cost Explorer & Lab Budget (`$0.30 / $50.00`), Stop EC2 & kiểm kê tài nguyên | 8,5 | EC2, SSM, CloudShell, Athena, Cost Explorer, GitHub | [PR #7](https://github.com/huynhvietchung/aws-dbt-analytics-engineering/pull/7), [evidence/week4/24110009/](../evidence/week4/24110009/) | Dừng EC2 `i-049ed81c080da0f7e` ngay sau khi kiểm thử và chụp bằng chứng kiểm kê tài nguyên còn lại; sẵn sàng xóa hẳn stack CloudFormation sau khi hoàn tất ghép video demo. |
+
+### Xác nhận Worklog 4 tuần
+
+- **Nguyễn Bảo Huy (24110020):** Xác nhận hoàn thành **34 giờ** (Tuần 1: 8,5h · Tuần 2: 8,5h · Tuần 3: 8,5h · Tuần 4: 8,5h).
+- **Huỳnh Viết Chung (24110009):** Xác nhận hoàn thành **34 giờ** (Tuần 1: 8,5h · Tuần 2: 8,5h · Tuần 3: 8,5h · Tuần 4: 8,5h).
