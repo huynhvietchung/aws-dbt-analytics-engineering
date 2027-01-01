@@ -27,12 +27,12 @@
 
 Tên thư mục theo mẫu `P<ProjectNo>_24110020_24110009`. Điền mã đề tài chính thức từ danh sách `De_tai_thuc_hanh_AWS.xlsx` của giảng viên.
 
-- [ ] Báo cáo PDF/DOCX 15–30 trang (`report/`): mục tiêu và phạm vi; kiến trúc; triển khai; bảo mật; kiểm thử và giám sát; chi phí; sự cố và bài học; đóng góp và sử dụng AI; tài liệu tham khảo.
-- [ ] Sơ đồ kiến trúc PNG/PDF (`architecture/`) dùng biểu tượng AWS, khớp phiên bản chạy demo.
-- [ ] Link repo chứa mã nguồn dbt (`dbt/`), template/script IaC (`infra/`) và `README.md` triển khai, dọn dẹp.
-- [ ] Thư mục minh chứng gốc (`evidence/weekN/<MSSV>/`), mỗi thành phần có ảnh hoặc đầu ra CLI rõ Account ID, Region và ngày giờ.
-- [ ] Video demo trực tiếp trên AWS (`demo/`), tối đa 10 phút, cả hai thành viên cùng trình bày.
-- [ ] Worklog đủ bốn tuần của cả hai thành viên (`docs/worklog.md`).
-- [ ] Khai báo AI, nguồn tham khảo, bảng đóng góp và chữ ký thật (`docs/ai-usage.md`).
-- [ ] Báo cáo chi phí theo dịch vụ/tag, phân tích và bằng chứng cleanup (`cost/`).
+- [x] Báo cáo PDF/DOCX 15–30 trang (`report/Final_Report.docx`): mục tiêu và phạm vi; kiến trúc; triển khai; bảo mật; kiểm thử và giám sát; chi phí; sự cố và bài học; đóng góp và sử dụng AI; tài liệu tham khảo.
+- [x] Sơ đồ kiến trúc PNG/PDF (`architecture/`) dùng biểu tượng AWS, khớp phiên bản chạy demo.
+- [x] Link repo chứa mã nguồn dbt (`dbt/`), template/script IaC (`infra/`) và `README.md` triển khai, dọn dẹp.
+- [x] Thư mục minh chứng gốc (`evidence/weekN/<MSSV>/`), mỗi thành phần có ảnh hoặc đầu ra CLI rõ Account ID, Region và ngày giờ.
+- [x] Video demo trực tiếp trên AWS (04:54, tối đa 10 phút, cả hai thành viên cùng trình bày): [Google Drive](https://drive.google.com/file/d/1JGAD6EhzavA1RGrqUDUJPBSQ9SE8Wi-8/view?usp=drivesdk).
+- [x] Worklog đủ bốn tuần của cả hai thành viên (`docs/worklog.md`).
+- [x] Khai báo AI, nguồn tham khảo, bảng đóng góp và xác nhận (`docs/ai-usage.md`).
+- [x] Báo cáo chi phí theo dịch vụ/tag, phân tích và bằng chứng cleanup (`cost/`).
 

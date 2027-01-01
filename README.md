@@ -100,7 +100,7 @@ aws-dbt-analytics-engineering/
 │   └── week4_budget_24110020.png
 ├── report/
 │   ├── BaoCaoweek1.docx
-│   └── BaoCaoweek3.md
+│   └── Final_Report.docx
 └── docs/
     ├── worklog.md
     ├── ai-usage.md
@@ -587,6 +587,7 @@ Chi tiết bảng theo dõi chi phí 4 tuần và ảnh chụp tại [Cost Manag
 
 ### Minh chứng tuần 4
 
+- [Video Demo hệ thống (≤ 10 phút, Google Drive – 04:54)](https://drive.google.com/file/d/1JGAD6EhzavA1RGrqUDUJPBSQ9SE8Wi-8/view?usp=drivesdk)
 - [Minh chứng Nguyễn Bảo Huy – 24110020](evidence/week4/24110020/):
   - [Kết quả `dbt build` trên CloudShell (`PASS=37`, `50.22s`)](evidence/week4/24110020/01_cloudshell_dbt_build.png)
   - [Đo thời gian chạy & dung lượng quét Athena (Q1–Q3)](evidence/week4/24110020/02_athena_query_metrics.png)
@@ -666,7 +667,7 @@ Chi tiết tại [AI Usage Documentation](docs/ai-usage.md).
 | Checklist nộp bài | [Submission Checklist](docs/submission.md) |
 | Báo cáo đồ án | [Reports](report/) |
 | Quản lý chi phí | [Cost Management](cost/) |
-| Kịch bản demo | *Kế hoạch tuần 4* |
+| Video demo (≤ 10 phút) | [Demo Video (Google Drive – 04:54)](https://drive.google.com/file/d/1JGAD6EhzavA1RGrqUDUJPBSQ9SE8Wi-8/view?usp=drivesdk) |
 
 ---
 
